@@ -46,6 +46,7 @@ const ProjectForm = ({
     xplane: [{ Vendor: "Laminar Research", Name: "Generic" }],
     p3d: [],
     fsx: [],
+    starcitizen: [],
     none: [],
   } as Record<SimulatorType, AircraftInfo[]>
 

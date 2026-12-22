@@ -46,6 +46,12 @@
 
 	<ItemGroup>
 		<PackageReference Include="FSUIPCClientDLL" />
+		<PackageReference Include="Google.Protobuf" />
+		<PackageReference Include="Grpc.Net.Client" />
+		<PackageReference Include="Grpc.Tools">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+		</PackageReference>
 		<PackageReference Include="GraphQL.Client" />
 		<PackageReference Include="GraphQL.Client.Serializer.Newtonsoft" />
 		<PackageReference Include="GraphQL.Primitives" />
@@ -67,6 +73,21 @@
 		<PackageReference Include="System.IO.Ports" />
 		<PackageReference Include="System.Reactive" />
 	</ItemGroup>
+
+	<!--
+		Star Citizen telemetry: the client is generated from the proto files of the
+		Star Citizen SDK. They are not part of this repository, see StarCitizen\proto\README.md.
+	-->
+	<PropertyGroup>
+		<StarCitizenProtoRoot>StarCitizen\proto</StarCitizenProtoRoot>
+		<StarCitizenApiProto>$(StarCitizenProtoRoot)\sc\game\telemetry\v1\api.proto</StarCitizenApiProto>
+	</PropertyGroup>
+	<ItemGroup>
+		<Protobuf Include="$(StarCitizenProtoRoot)\**\*.proto" ProtoRoot="$(StarCitizenProtoRoot)" GrpcServices="Client" />
+	</ItemGroup>
+	<Target Name="CheckStarCitizenProtoFiles" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+		<Error Condition="!Exists('$(StarCitizenApiProto)')" Text="Star Citizen proto files are missing. Copy the folder crates\sc-telemetry-proto\proto\sc from the Star Citizen SDK into src\MobiFlightConnector\StarCitizen\proto. See StarCitizen\proto\README.md." />
+	</Target>
 
 	<ItemGroup>
 		<ProjectReference Include="..\CommandMessenger.Transport.Serial\CommandMessenger.Transport.Serial.csproj" />

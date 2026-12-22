@@ -169,6 +169,56 @@ test("Confirm tab switching works between General and Simulator", async ({
   await expect(dialog.locator("#beta-updates")).toBeVisible()
 })
 
+test("Star Citizen passphrase is sent on its own and never as part of the settings", async ({
+  configListPage,
+  page,
+}) => {
+  await configListPage.gotoPage()
+  await configListPage.mobiFlightPage.initWithTestData()
+  await configListPage.mobiFlightPage.trackCommand(
+    "CommandStarCitizenPassphrase",
+  )
+  await configListPage.mobiFlightPage.trackCommand("CommandUpdateSettings")
+
+  const dialog = page.getByRole("dialog", { name: "Settings" })
+  await page
+    .getByRole("menubar")
+    .getByRole("menuitem", { name: "Extras" })
+    .click()
+  await page.getByRole("menuitem", { name: "Settings" }).click()
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole("tab", { name: "Simulator" }).click()
+
+  await expect(dialog.locator("#starcitizen-host")).toHaveValue("127.0.0.1")
+  await expect(dialog.locator("#starcitizen-port")).toHaveValue("2942")
+
+  const passphraseInput = dialog.locator("#starcitizen-passphrase")
+  const saveButton = dialog.getByRole("button", {
+    name: "Save passphrase",
+  })
+
+  // nothing to save while the field is empty
+  await expect(passphraseInput).toHaveAttribute("type", "password")
+  await expect(saveButton).toBeDisabled()
+
+  await passphraseInput.fill("  my-secret-phrase ")
+  await saveButton.click()
+
+  // the field is emptied, the passphrase is not kept in the frontend
+  await expect(passphraseInput).toHaveValue("")
+  await expect(
+    dialog.getByText("Passphrase saved. MobiFlight reconnects with it."),
+  ).toBeVisible()
+
+  const commands = await configListPage.mobiFlightPage.getTrackedCommands()
+  expect(commands).toEqual([
+    {
+      key: "CommandStarCitizenPassphrase",
+      payload: { Passphrase: "my-secret-phrase" },
+    },
+  ])
+})
+
 test("Confirm discard changes confirmation dialog appears when closing with unsaved changes", async ({
   configListPage,
   page,

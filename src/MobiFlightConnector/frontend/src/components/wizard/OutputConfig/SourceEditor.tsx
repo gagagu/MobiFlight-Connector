@@ -10,6 +10,7 @@ import {
   ProSimSource,
   SimConnectSource,
   Source,
+  StarCitizenSource,
   VariableSource,
   XplaneSource,
 } from "@/types/config"
@@ -23,6 +24,7 @@ import {
 import XplanePresetPanel from "@/components/wizard/common/XplanePresetPanel"
 import DrawerBreadcrumb from "@/components/wizard/common/DrawerTitle"
 import { ProSimPresetPanel } from "@/components/wizard/common/ProSimPresetPanel"
+import { StarCitizenFieldPanel } from "@/components/wizard/common/StarCitizenFieldPanel"
 
 export interface SourceEditorProps {
   configName: string
@@ -75,6 +77,9 @@ const SourceEditor = ({
                     break
                   case "XplaneSource":
                     onSourceChange(SourceDefaults.createXplaneSource())
+                    break
+                  case "StarCitizenSource":
+                    onSourceChange(SourceDefaults.createStarCitizenSource())
                     break
                   default:
                     onSourceChange(null)
@@ -140,6 +145,13 @@ const SourceEditor = ({
           adapter={proSimSourceAdapter}
           config={source as ProSimSource}
           onConfigChange={onSourceChange}
+        />
+      )}
+      {selectedSourceType?.value === "StarCitizenSource" && (
+        <StarCitizenFieldPanel
+          variant="details"
+          source={source as StarCitizenSource}
+          onSourceChange={onSourceChange}
         />
       )}
     </div>

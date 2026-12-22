@@ -69,6 +69,18 @@
         "Port": "Port",
         "AutoConnect": "Automatic ProSim connection",
         "MaxRetryAttempts": "Max. retry attempts"
+      },
+      "StarCitizen": {
+        "Title": "Star Citizen",
+        "ConnectionSettings": "Connection settings",
+        "Host": "Host",
+        "Port": "Port",
+        "AutoConnect": "Automatic Star Citizen connection",
+        "Passphrase": "Passphrase",
+        "PassphraseHelp": "Shown in the game under Options > Comms, FOIP, VR & Head Tracking > Game Telemetry. Stored on this computer only.",
+        "PassphraseSaved": "Passphrase saved. MobiFlight reconnects with it.",
+        "PassphrasePlaceholder": "Enter new passphrase",
+        "PassphraseSave": "Save passphrase"
       }
     },
     "Discard": {

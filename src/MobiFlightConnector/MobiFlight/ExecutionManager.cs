@@ -11,6 +11,7 @@ using MobiFlight.BrowserMessages.Outgoing;
 using MobiFlight.ProSim;
 using MobiFlight.Scripts;
 using MobiFlight.SimConnectMSFS;
+using MobiFlight.StarCitizen;
 using MobiFlight.xplane;
 using System;
 using System.Collections.Concurrent;
@@ -122,6 +123,7 @@ namespace MobiFlight
 
         readonly SimConnectCacheInterface simConnectCache;
         readonly ProSim.ProSimCacheInterface proSimCache;
+        readonly StarCitizenCacheInterface starCitizenCache;
 
         readonly XplaneCacheInterface xplaneCache;
 
@@ -211,7 +213,8 @@ namespace MobiFlight
             XplaneCacheInterface xplaneCache,
             SimConnectCacheInterface simConnectCache,
             FSUIPCCacheInterface fsuipcCache,
-            ProSimCacheInterface proSimCache)
+            ProSimCacheInterface proSimCache,
+            StarCitizenCacheInterface starCitizenCache = null)
         {
             // Register the initial project's change notifications.
             _project.ProjectChanged += Project_ProjectChanged;
@@ -222,6 +225,7 @@ namespace MobiFlight
             this.simConnectCache = simConnectCache;
             this.fsuipcCache = fsuipcCache;
             this.proSimCache = proSimCache;
+            this.starCitizenCache = starCitizenCache ?? new StarCitizenCache();
 
             this.fsuipcCache.ConnectionLost += new EventHandler(FsuipcCache_ConnectionLost);
             this.fsuipcCache.Connected += new EventHandler(FsuipcCache_Connected);
@@ -244,6 +248,11 @@ namespace MobiFlight
             this.proSimCache.Connected += new EventHandler(proSim_Connected);
             this.proSimCache.Closed += new EventHandler(proSim_Closed);
             this.proSimCache.AircraftChanged += new EventHandler<string>(sim_AircraftChanged);
+
+            this.starCitizenCache.ConnectionLost += new EventHandler(starCitizen_ConnectionLost);
+            this.starCitizenCache.Connected += new EventHandler(starCitizen_Connected);
+            this.starCitizenCache.Closed += new EventHandler(starCitizen_Closed);
+            this.starCitizenCache.AircraftChanged += new EventHandler<string>(sim_AircraftChanged);
 
 #if ARCAZE
             arcazeCache.OnAvailable += new EventHandler(ModuleCache_Available);
@@ -982,6 +991,18 @@ namespace MobiFlight
                 {
                     PublishVJoyDefinitions();
                 }
+                else if (message.type == PresetType.STARCITIZEN)
+                {
+                    PublishStarCitizenFieldDefinitions();
+                }
+            });
+
+            MessageExchange.Instance.SubscribeOnUiThread<CommandStarCitizenPassphrase>((message) =>
+            {
+                // stored on this computer only, and never written to the log
+                Properties.Settings.Default.StarCitizenPassphrase = (message.Passphrase ?? "").Trim();
+                Properties.Settings.Default.Save();
+                ReconnectToStarCitizen();
             });
 
             MessageExchange.Instance.SubscribeOnUiThread<CommandAddConfigItem>((message) =>
@@ -1287,6 +1308,41 @@ namespace MobiFlight
             this.OnSimCacheConnectionLost(sender, e);
         }
 
+        private void starCitizen_Closed(object sender, EventArgs e)
+        {
+            this.OnSimCacheClosed?.Invoke(sender, e);
+        }
+
+        private void starCitizen_Connected(object sender, EventArgs e)
+        {
+            this.OnSimCacheConnected?.Invoke(sender, e);
+        }
+
+        private void starCitizen_ConnectionLost(object sender, EventArgs e)
+        {
+            Log.Instance.log("Star Citizen connection lost.", LogSeverity.Warn);
+            this.OnSimCacheConnectionLost?.Invoke(sender, e);
+        }
+
+        /// <summary>
+        /// Sends the list of telemetry values to the config wizard.
+        /// The list comes from the telemetry schema and needs no connection to the game.
+        /// </summary>
+        private void PublishStarCitizenFieldDefinitions()
+        {
+            try
+            {
+                MessageExchange.Instance.Publish(new StarCitizenFieldDefinitionUpdate()
+                {
+                    Fields = starCitizenCache.GetFieldDefinitions().ToArray()
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.log($"Error retrieving Star Citizen field definitions: {ex.Message}", LogSeverity.Error);
+            }
+        }
+
         void mobiFlightCache_LookupFinished(object sender, EventArgs e)
         {
             OnInitialModuleLookupFinished?.Invoke(sender, e);
@@ -1310,6 +1366,7 @@ namespace MobiFlight
                 || simConnectCache.IsConnected()
                 || xplaneCache.IsConnected()
                 || proSimCache.IsConnected()
+                || starCitizenCache.IsConnected()
                 ;
         }
 
@@ -1551,6 +1608,8 @@ namespace MobiFlight
 
             simConnectCache.Disconnect();
 
+            starCitizenCache.Disconnect();
+
             if (Properties.Settings.Default.EnableJoystickSupport)
             {
                 joystickManager.Shutdown();
@@ -1608,7 +1667,8 @@ namespace MobiFlight
                                                   joystickManager,
                                                   midiBoardManager,
                                                   inputActionExecutionCache,
-                                                  ConfigItemInTestMode);
+                                                  ConfigItemInTestMode,
+                                                  starCitizenCache);
 
                 foreach (var item in configFile.ConfigItems)
                 {
@@ -1749,6 +1809,22 @@ namespace MobiFlight
         }
 
         /// <summary>
+        /// Connects to the telemetry service of Star Citizen while the game is running.
+        /// </summary>
+        /// <remarks>
+        /// Unlike the flight sims this does not depend on which sim was detected first:
+        /// the telemetry service has its own address, so it can be used next to a flight sim.
+        /// </remarks>
+        private void TryConnectToStarCitizen()
+        {
+            if (starCitizenCache.IsConnected() || !Properties.Settings.Default.StarCitizenAutoConnectEnabled) return;
+            if (!FlightSim.IsStarCitizenRunning()) return;
+
+            // Connect() reports on its own why an attempt fails, and only once per reason
+            starCitizenCache.Connect();
+        }
+
+        /// <summary>
         /// Resets ProSim retry state when connection is successful
         /// </summary>
         private void ResetProSimRetryStateOnSuccess()
@@ -1785,6 +1861,8 @@ namespace MobiFlight
 
             // Reset retry counter if ProSim is connected
             ResetProSimRetryStateOnSuccess();
+
+            TryConnectToStarCitizen();
 
             // Check only for available sims if not in Offline mode.
             if (SimAvailable())
@@ -1941,7 +2019,8 @@ namespace MobiFlight
                                                   joystickManager,
                                                   midiBoardManager,
                                                   inputActionExecutionCache,
-                                                  ConfigItemInTestMode);
+                                                  ConfigItemInTestMode,
+                                                  starCitizenCache);
             executor.ExecuteTestOff(cfg);
         }
 
@@ -2055,7 +2134,8 @@ namespace MobiFlight
                                                   joystickManager,
                                                   midiBoardManager,
                                                   inputActionExecutionCache,
-                                                  ConfigItemInTestMode);
+                                                  ConfigItemInTestMode,
+                                                  starCitizenCache);
             executor.Execute(cfg, new ConcurrentDictionary<string, IConfigItem>(), isTest: true);
             ConfigItemInTestMode = cfg;
 
@@ -2215,6 +2295,20 @@ namespace MobiFlight
         public ProSim.ProSimCacheInterface GetProSimCache()
         {
             return proSimCache;
+        }
+
+        public StarCitizenCacheInterface GetStarCitizenCache()
+        {
+            return starCitizenCache;
+        }
+
+        /// <summary>
+        /// Drops the connection so the next auto connect uses the current settings (address, passphrase).
+        /// </summary>
+        public void ReconnectToStarCitizen()
+        {
+            Log.Instance.log("Star Citizen settings changed, reconnecting.", LogSeverity.Debug);
+            starCitizenCache.Disconnect();
         }
 
         private void OnStartActions()

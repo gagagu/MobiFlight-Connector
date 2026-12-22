@@ -6,7 +6,13 @@ export type AircraftInfo = {
   Name: string
 }
 
-export type SimulatorType = "msfs" | "xplane" | "p3d" | "fsx" | "none"
+export type SimulatorType =
+  | "msfs"
+  | "xplane"
+  | "p3d"
+  | "fsx"
+  | "starcitizen"
+  | "none"
 
 export interface Project {
   Name: string

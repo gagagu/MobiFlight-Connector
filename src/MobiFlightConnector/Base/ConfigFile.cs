@@ -117,6 +117,10 @@ namespace MobiFlight.Base
             {
                 return (new XplaneSource().SourceType).ToLower();
             }
+            else if (ContainsConfigOfSourceType(new StarCitizenSource()))
+            {
+                return (new StarCitizenSource().SourceType).ToLower();
+            }
             return null;
         }
 
@@ -180,6 +184,11 @@ namespace MobiFlight.Base
                         .Any(x => x is OutputConfigItem && (x as OutputConfigItem)?.Source is ProSimSource) ||
                          configItems
                         .Any(x => x is InputConfigItem && (x as InputConfigItem)?.GetInputActionsByType(typeof(ProSimInputAction)).Count > 0);
+            }
+            else if (type is StarCitizenSource)
+            {
+                result = configItems
+                        .Any(x => x is OutputConfigItem && (x as OutputConfigItem)?.Source is StarCitizenSource);
             }
             return result;
         }

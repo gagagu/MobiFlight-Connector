@@ -11,6 +11,7 @@ import {
 import XplanePresetPanel from "@/components/wizard/common/XplanePresetPanel"
 import { useTranslation } from "react-i18next"
 import { ProSimPresetPanel } from "@/components/wizard/common/ProSimPresetPanel"
+import { StarCitizenFieldPanel } from "@/components/wizard/common/StarCitizenFieldPanel"
 import { VariablePanel } from "@/components/wizard/common/VariablePanel"
 import SummaryButtons from "@/components/wizard/common/SummaryButtons"
 
@@ -92,6 +93,10 @@ const SourceSummary = ({
               adapter={proSimSourceAdapter}
               config={source}
             />
+          )}
+
+          {source.Type === "StarCitizenSource" && (
+            <StarCitizenFieldPanel variant="summary" source={source} />
           )}
         </div>
       </div>

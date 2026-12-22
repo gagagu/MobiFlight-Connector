@@ -346,6 +346,14 @@ test.describe("Project settings modal features", () => {
         prosim: { click: true, use: true },
         aircraft: [{ Vendor: "Microsoft", Name: "Generic" }],
       },
+      {
+        name: "Star Citizen",
+        value: "starcitizen",
+        simLabel: "Star Citizen",
+        fsuipc: { click: false, use: false },
+        prosim: { click: false, use: false },
+        aircraft: [],
+      },
     ]
 
     for (const option of projectOptions) {

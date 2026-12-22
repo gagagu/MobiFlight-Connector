@@ -48,6 +48,7 @@ export type Source =
   | VariableSource
   | FsuipcSource
   | ProSimSource
+  | StarCitizenSource
 export type SourceType = Source["Type"]
 
 export interface SimConnectSource {
@@ -73,6 +74,14 @@ export interface VariableSource {
 export interface ProSimSource {
   Type: "ProSimSource"
   ProSimDataRef: {
+    Path: string
+  }
+}
+
+export interface StarCitizenSource {
+  Type: "StarCitizenSource"
+  StarCitizenField: {
+    // field path in the telemetry frame, e.g. "vehicle.state.flight.instruments.speed"
     Path: string
   }
 }

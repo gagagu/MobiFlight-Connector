@@ -170,6 +170,7 @@
       "p3d": "Prepar3D",
       "fsx": "FSX / FS2004",
       "prosim": "ProSim",
+      "starcitizen": "Star Citizen",
       "none": "Kein Simulator"
     },
     "BindingStatus": {
@@ -330,6 +331,7 @@
         "FSUIPC_NOT_AVAILABLE": "Diese Config verwendet  FSUIPC, Verbindung fehlt.",
         "XPLANE_NOT_AVAILABLE": "Diese Config verwendet  X-Plane, Verbindung fehlt.",
         "PROSIM_NOT_AVAILABLE": "Diese Config verwendet  ProSim, Verbindung fehlt.",
+        "STARCITIZEN_NOT_AVAILABLE": "Diese Config verwendet Star Citizen, Verbindung fehlt.",
         "ReadError": "Fehler beim Lesen aufgetreten. Weitere Details in den Logs."
       },
       "Modifier": {

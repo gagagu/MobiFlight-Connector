@@ -20,6 +20,7 @@ export type CommandMessageKey =
   | "CommandFrontendState"
   | "CommandScanForInput"
   | "CommandRefreshPresets"
+  | "CommandStarCitizenPassphrase"
   | "CommandShutdown"
   | "CommandUpdateSettings"
   | "CommandUpdateControllerSettings"
@@ -47,6 +48,7 @@ export type CommandMessage =
   | CommandFrontendState
   | CommandScanForInput
   | CommandRefreshPresets
+  | CommandStarCitizenPassphrase
   | CommandShutdown
   | CommandUpdateSettings
   | CommandUpdateControllerSettings
@@ -257,7 +259,17 @@ export interface CommandScanForInput extends CommandMessageBase {
 export interface CommandRefreshPresets extends CommandMessageBase {
   key: "CommandRefreshPresets"
   payload: {
-    type: "prosim" | "vjoy"
+    type: "prosim" | "vjoy" | "starcitizen"
+  }
+}
+
+// The passphrase of the Star Citizen telemetry service. It has a command of its own:
+// it must stay on this computer, while the settings can be synced to the cloud.
+// The backend never sends it back.
+export interface CommandStarCitizenPassphrase extends CommandMessageBase {
+  key: "CommandStarCitizenPassphrase"
+  payload: {
+    Passphrase: string
   }
 }
 

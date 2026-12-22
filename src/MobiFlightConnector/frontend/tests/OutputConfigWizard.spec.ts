@@ -520,6 +520,10 @@ test.describe("Output Config Wizard - Source Panel", () => {
           "MobiFlight - Variable",
         ],
       },
+      {
+        projectOptions: { Sim: "starcitizen" },
+        expected: ["Star Citizen", "MobiFlight - Variable"],
+      },
     ]
 
     for (const { projectOptions, expected } of testCases) {
@@ -1021,6 +1025,194 @@ test.describe("Output Config Wizard - ProSim Source", () => {
     expect(payload.item.Source).toEqual({
       Type: "ProSimSource",
       ProSimDataRef: { Path: "autopilot.altitude" },
+    })
+  })
+})
+
+test.describe("Output Config Wizard - Star Citizen Source", () => {
+  const starCitizenProject: Partial<Project> = {
+    Sim: "starcitizen",
+    Features: { FSUIPC: false, ProSim: false },
+  }
+
+  // The backend builds this list from the telemetry schema
+  const publishStarCitizenFields = async (configListPage: ConfigListPage) => {
+    await configListPage.mobiFlightPage.publishMessage({
+      key: "StarCitizenFieldDefinitionUpdate",
+      payload: {
+        Fields: [
+          { Path: "vehicle", DataType: "presence", Description: "" },
+          {
+            Path: "vehicle.state.flight.state.gear",
+            DataType: "enum",
+            Description:
+              "0 = UNSPECIFIED, 1 = RETRACTED, 2 = DEPLOYING, 3 = DEPLOYED, 4 = RETRACTING",
+          },
+          {
+            Path: "vehicle.state.flight.instruments.speed",
+            DataType: "number",
+            Description: "",
+          },
+          {
+            Path: "vehicle.state.shields.faces",
+            DataType: "count",
+            Description: "",
+          },
+          {
+            Path: "vehicle.state.shields.faces[0]",
+            DataType: "number",
+            Description: "",
+          },
+          { Path: "vehicle.state.name", DataType: "string", Description: "" },
+        ],
+      },
+    })
+  }
+
+  const openStarCitizenSourceEditor = async (
+    configListPage: ConfigListPage,
+    page: Page,
+  ) => {
+    await createEmptyOutputConfigAndOpenWizard(
+      configListPage,
+      page,
+      starCitizenProject,
+    )
+    await configListPage.mobiFlightPage.trackCommand("CommandRefreshPresets")
+    await page
+      .getByTestId("trigger-panel")
+      .getByRole("button", { name: "Source", exact: true })
+      .click()
+    const sourceEditor = page.getByTestId("source-editor")
+    await selectComboBoxOption(
+      page,
+      sourceEditor.getByTestId("source-type-combobox"),
+      "Star Citizen",
+    )
+    return sourceEditor
+  }
+
+  test("Summary shows the Star Citizen source of an existing config", async ({
+    configListPage,
+    page,
+  }) => {
+    await createOutputConfigWithSourceAndOpenWizard(
+      configListPage,
+      page,
+      {
+        Type: "StarCitizenSource",
+        StarCitizenField: { Path: "vehicle.state.flight.state.gear" },
+      },
+      starCitizenProject,
+    )
+
+    const triggerPanel = page.getByTestId("trigger-panel")
+    await expect(
+      triggerPanel.getByText("Star Citizen", { exact: true }),
+    ).toBeVisible()
+    await expect(
+      triggerPanel.getByText("vehicle.state.flight.state.gear", {
+        exact: true,
+      }),
+    ).toBeVisible()
+  })
+
+  test("Star Citizen source editor requests and lists the telemetry values", async ({
+    configListPage,
+    page,
+  }) => {
+    const sourceEditor = await openStarCitizenSourceEditor(configListPage, page)
+
+    // without the list the editor asks the backend for it
+    await expect(
+      sourceEditor.getByText("The list of values has not been loaded yet."),
+    ).toBeVisible()
+    const commands = await configListPage.mobiFlightPage.getTrackedCommands()
+    expect(commands?.map((c) => c.payload)).toContainEqual({
+      type: "starcitizen",
+    })
+
+    await publishStarCitizenFields(configListPage)
+
+    await expect(
+      sourceEditor.getByText("Step 2 - Select telemetry value"),
+    ).toBeVisible()
+    await expect(sourceEditor.getByText("6 value(s) found")).toBeVisible()
+    await expect(
+      sourceEditor.getByText("vehicle.state.flight.instruments.speed", {
+        exact: true,
+      }),
+    ).toBeVisible()
+    await expect(sourceEditor.getByText("State, reads a number")).toBeVisible()
+  })
+
+  test("Selecting a Star Citizen value updates the path and is saved correctly", async ({
+    configListPage,
+    page,
+  }) => {
+    const sourceEditor = await openStarCitizenSourceEditor(configListPage, page)
+    await publishStarCitizenFields(configListPage)
+
+    await sourceEditor.getByTestId("starcitizen-field-filter").fill("gear")
+    await expect(sourceEditor.getByText("1 value(s) found")).toBeVisible()
+    await expect(
+      sourceEditor.getByText("vehicle.state.name", { exact: true }),
+    ).not.toBeVisible()
+    await sourceEditor
+      .getByRole("listitem")
+      .filter({ hasText: "vehicle.state.flight.state.gear" })
+      .click()
+
+    await expect(sourceEditor.getByTestId("starcitizen-path")).toHaveValue(
+      "vehicle.state.flight.state.gear",
+    )
+    // the numbers of the states are shown next to the path
+    await expect(sourceEditor.getByTestId("starcitizen-field-info")).toHaveText(
+      "State, reads a number: 0 = UNSPECIFIED, 1 = RETRACTED, 2 = DEPLOYING, 3 = DEPLOYED, 4 = RETRACTING",
+    )
+
+    await closeDrawer(page)
+    await expect(sourceEditor).not.toBeVisible()
+
+    const payload = await applyChangesAndReturnPayload(configListPage, page)
+    expect(payload.item.Source).toEqual({
+      Type: "StarCitizenSource",
+      StarCitizenField: { Path: "vehicle.state.flight.state.gear" },
+    })
+  })
+
+  test("The index of a list entry can be edited in the path", async ({
+    configListPage,
+    page,
+  }) => {
+    const sourceEditor = await openStarCitizenSourceEditor(configListPage, page)
+    await publishStarCitizenFields(configListPage)
+
+    await sourceEditor
+      .getByRole("listitem")
+      .filter({ hasText: "vehicle.state.shields.faces[0]" })
+      .click()
+    const pathInput = sourceEditor.getByTestId("starcitizen-path")
+    await pathInput.fill("vehicle.state.shields.faces[2]")
+
+    // another entry of the same list is still a known value
+    await expect(sourceEditor.getByTestId("starcitizen-field-info")).toHaveText(
+      "Number",
+    )
+    await expect(sourceEditor.getByRole("alert")).not.toBeVisible()
+
+    // a path the schema does not have is pointed out
+    await pathInput.fill("vehicle.state.nope")
+    await expect(sourceEditor.getByRole("alert")).toHaveText(
+      "This path is not part of the telemetry schema. It reads 0.",
+    )
+
+    await pathInput.fill("vehicle.state.shields.faces[2]")
+    await closeDrawer(page)
+    const payload = await applyChangesAndReturnPayload(configListPage, page)
+    expect(payload.item.Source).toEqual({
+      Type: "StarCitizenSource",
+      StarCitizenField: { Path: "vehicle.state.shields.faces[2]" },
     })
   })
 })

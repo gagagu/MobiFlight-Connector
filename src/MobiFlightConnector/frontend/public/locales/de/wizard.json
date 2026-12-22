@@ -24,7 +24,30 @@
       "Description": "Konfiguriere den Wert für diese Ausgabe-Konfiguration.",
       "Label": "Quelle",
       "Edit": "Quelle bearbeiten",
-      "Remove": "Quelle entfernen"
+      "Remove": "Quelle entfernen",
+      "StarCitizen": {
+        "ListTitle": "Schritt 2 - Telemetriewert auswählen",
+        "ListDescription": "Wähle einen der Werte, die das Spiel sendet. Die Liste stammt aus dem Telemetrie-Schema, mit dem diese MobiFlight-Version gebaut wurde.",
+        "FilterPlaceholder": "Werte filtern, z. B. gear oder shields",
+        "FilterNoResults": "Kein Wert passt zu diesem Filter.",
+        "Found": "{{count}} Wert(e) gefunden",
+        "NoFieldsAvailable": "Die Liste der Werte wurde noch nicht geladen.",
+        "Refresh": "Werte laden",
+        "PathTitle": "Schritt 3 - Pfad anpassen (optional)",
+        "PathDescription": "Der Pfad des gewählten Werts. Ändere ihn, um einen anderen Eintrag einer Liste zu lesen, z. B. faces[0] in faces[1].",
+        "PathLabel": "Pfad",
+        "PathPlaceholder": "vehicle.state.flight.instruments.speed",
+        "NoFieldSelected": "Kein Wert ausgewählt",
+        "UnknownPath": "Dieser Pfad gehört nicht zum Telemetrie-Schema. Er liefert 0.",
+        "Types": {
+          "number": "Zahl",
+          "bool": "An/Aus, liefert 1 oder 0",
+          "enum": "Zustand, liefert eine Zahl",
+          "string": "Text",
+          "count": "Anzahl der Einträge",
+          "presence": "Liefert 1, solange das Spiel diesen Teil sendet"
+        }
+      }
     },
     "SourceType": {
       "Title": "Schritt 1 - Quelltyp auswählen",
@@ -33,6 +56,7 @@
         "SimConnectSource": { "label": "Microsoft Flight Simulator" },
         "XplaneSource": { "label": "X-Plane" },
         "ProSimSource": { "label": "ProSim" },
+        "StarCitizenSource": { "label": "Star Citizen" },
         "VariableSource": { "label": "MobiFlight - Variable" },
         "FsuipcSource": { "label": "FSUIPC" }
       }

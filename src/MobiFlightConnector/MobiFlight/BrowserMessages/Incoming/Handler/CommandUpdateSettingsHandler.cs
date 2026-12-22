@@ -28,6 +28,9 @@ namespace MobiFlight.BrowserMessages.Incoming.Handler
             var oldProSimHost = Properties.Settings.Default.ProSimHost;
             var oldProSimPort = Properties.Settings.Default.ProSimPort;
             var oldProSimAutoConnect = Properties.Settings.Default.ProSimAutoConnectEnabled;
+            var oldStarCitizenHost = Properties.Settings.Default.StarCitizenHost;
+            var oldStarCitizenPort = Properties.Settings.Default.StarCitizenPort;
+            var oldStarCitizenAutoConnect = Properties.Settings.Default.StarCitizenAutoConnectEnabled;
             var oldJoystickSupport = Properties.Settings.Default.EnableJoystickSupport;
             var oldMidiSupport = Properties.Settings.Default.EnableMidiSupport;
 
@@ -65,6 +68,22 @@ namespace MobiFlight.BrowserMessages.Incoming.Handler
                 catch (Exception ex)
                 {
                     Log.Instance.log($"Failed to reset ProSim connection state: {ex.Message}", LogSeverity.Warn);
+                }
+            }
+
+            // Drop the Star Citizen connection if its address changed or auto connect was turned off
+            if (execManager != null &&
+                (oldStarCitizenHost != Properties.Settings.Default.StarCitizenHost ||
+                 oldStarCitizenPort != Properties.Settings.Default.StarCitizenPort ||
+                 (oldStarCitizenAutoConnect && !Properties.Settings.Default.StarCitizenAutoConnectEnabled)))
+            {
+                try
+                {
+                    execManager.ReconnectToStarCitizen();
+                }
+                catch (Exception ex)
+                {
+                    Log.Instance.log($"Failed to reset Star Citizen connection: {ex.Message}", LogSeverity.Warn);
                 }
             }
 

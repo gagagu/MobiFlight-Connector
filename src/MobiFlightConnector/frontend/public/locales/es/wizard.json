@@ -24,7 +24,30 @@
       "Description": "Configura el valor para esta configuración de salida.",
       "Label": "Fuente",
       "Edit": "Editar fuente",
-      "Remove": "Eliminar fuente"
+      "Remove": "Eliminar fuente",
+      "StarCitizen": {
+        "ListTitle": "Paso 2 - Seleccionar valor de telemetría",
+        "ListDescription": "Elige uno de los valores que envía el juego. La lista procede del esquema de telemetría con el que se compiló esta versión de MobiFlight.",
+        "FilterPlaceholder": "Filtrar valores, p. ej. gear o shields",
+        "FilterNoResults": "Ningún valor coincide con este filtro.",
+        "Found": "{{count}} valor(es) encontrado(s)",
+        "NoFieldsAvailable": "La lista de valores aún no se ha cargado.",
+        "Refresh": "Cargar valores",
+        "PathTitle": "Paso 3 - Ajustar ruta (opcional)",
+        "PathDescription": "La ruta del valor seleccionado. Modifícala para leer otra entrada de una lista, p. ej. cambia faces[0] por faces[1].",
+        "PathLabel": "Ruta",
+        "PathPlaceholder": "vehicle.state.flight.instruments.speed",
+        "NoFieldSelected": "Ningún valor seleccionado",
+        "UnknownPath": "Esta ruta no forma parte del esquema de telemetría. Devuelve 0.",
+        "Types": {
+          "number": "Número",
+          "bool": "Encendido/apagado, devuelve 1 o 0",
+          "enum": "Estado, devuelve un número",
+          "string": "Texto",
+          "count": "Número de entradas",
+          "presence": "Devuelve 1 mientras el juego envía esta parte"
+        }
+      }
     },
     "SourceType": {
       "Title": "Paso 1 - Seleccionar tipo de fuente",
@@ -33,6 +56,7 @@
         "SimConnectSource": { "label": "Microsoft Flight Simulator" },
         "XplaneSource": { "label": "X-Plane" },
         "ProSimSource": { "label": "ProSim" },
+        "StarCitizenSource": { "label": "Star Citizen" },
         "VariableSource": { "label": "MobiFlight - Variable" },
         "FsuipcSource": { "label": "FSUIPC" }
       }

@@ -5,6 +5,7 @@ using MobiFlight.InputConfig;
 using MobiFlight.OutputConfig;
 using MobiFlight.ProSim;
 using MobiFlight.SimConnectMSFS;
+using MobiFlight.StarCitizen;
 using MobiFlight.xplane;
 using System;
 using System.Collections.Concurrent;
@@ -24,6 +25,7 @@ namespace MobiFlight.Execution
         private readonly XplaneCacheInterface xplaneCache;
         private readonly MobiFlightCacheInterface mobiFlightCache;
         private readonly ProSimCacheInterface proSimCache;
+        private readonly StarCitizenCacheInterface starCitizenCache;
         private readonly JoystickManager joystickManager;
         private readonly MidiBoardManager midiBoardManager;
         private readonly InputActionExecutionCache inputActionExecutionCache;
@@ -43,7 +45,8 @@ namespace MobiFlight.Execution
             JoystickManager joystickManager,
             MidiBoardManager midiBoardManager,
             InputActionExecutionCache inputActionExecutionCache,
-            OutputConfigItem configItemInTestMode)
+            OutputConfigItem configItemInTestMode,
+            StarCitizenCacheInterface starCitizenCache = null)
         {
 #if ARCAZE
             this.arcazeCache = arcazeCache;
@@ -53,6 +56,7 @@ namespace MobiFlight.Execution
             this.simConnectCache = simConnectCache;
             this.xplaneCache = xplaneCache;
             this.proSimCache = proSimCache;
+            this.starCitizenCache = starCitizenCache;
             this.mobiFlightCache = mobiFlightCache;
             this.joystickManager = joystickManager;
             this.midiBoardManager = midiBoardManager;
@@ -260,6 +264,10 @@ namespace MobiFlight.Execution
             {
                 cfg.Status[ConfigItemStatusType.Source] = "PROSIM_NOT_AVAILABLE";
             }
+            else if (cfg.Source is StarCitizenSource && !(starCitizenCache?.IsConnected() ?? false))
+            {
+                cfg.Status[ConfigItemStatusType.Source] = "STARCITIZEN_NOT_AVAILABLE";
+            }
             else
             {
                 cfg.Status.Remove(ConfigItemStatusType.Source);
@@ -331,6 +339,22 @@ namespace MobiFlight.Execution
                 {
                     result.type = FSUIPCOffsetType.Float;
                     result.Float64 = (double)datarefValue;
+                }
+            }
+            else if (cfg.Source is StarCitizenSource)
+            {
+                var source = cfg.Source as StarCitizenSource;
+                // without a connection the config still runs, with 0 as its value
+                var fieldValue = starCitizenCache?.ReadField(source.StarCitizenField.Path);
+                if (fieldValue is string)
+                {
+                    result.type = FSUIPCOffsetType.String;
+                    result.String = fieldValue as string;
+                }
+                else
+                {
+                    result.type = FSUIPCOffsetType.Float;
+                    result.Float64 = fieldValue is double ? (double)fieldValue : 0d;
                 }
             }
             else

@@ -15,6 +15,7 @@ import {
   MobiFlightVariablesUpdate,
   ProjectStatus,
   ProSimDataRefDefinitionUpdate,
+  StarCitizenFieldDefinitionUpdate,
   RecentProjects,
   ConfigListUndoState,
   ProfileMoveUndone,
@@ -36,6 +37,7 @@ import _ from "lodash"
 import { Controller } from "@/types/controller"
 import { useVariableStore } from "@/stores/variableStore"
 import { useProSimDataRefStore } from "@/stores/prosimDataRefStore"
+import { useStarCitizenFieldStore } from "@/stores/starCitizenFieldStore"
 import { useLogsStore } from "@/stores/logsStore"
 import { useQueryClient } from "@tanstack/react-query"
 import { useHistoryStore } from "@/stores/historyStore"
@@ -56,6 +58,7 @@ export const useBackendStateAppMessages = () => {
   const { setIsRunning, setIsTesting } = useExecutionStateStore()
   const { setVariables } = useVariableStore()
   const { setDataRefs } = useProSimDataRefStore()
+  const { setFields: setStarCitizenFields } = useStarCitizenFieldStore()
 
   const setHubHopState = useHubHopStateActions()
   const auth = useAuth()
@@ -201,6 +204,11 @@ export const useBackendStateAppMessages = () => {
     const update = message.payload as ProSimDataRefDefinitionUpdate
     console.log("ProSimDataRefDefinitionUpdate message received", message)
     setDataRefs(update.DataRefs)
+  })
+
+  useAppMessage("StarCitizenFieldDefinitionUpdate", (message) => {
+    const update = message.payload as StarCitizenFieldDefinitionUpdate
+    setStarCitizenFields(update.Fields ?? [])
   })
 
   useAppMessage("LogEntry", (message) => {

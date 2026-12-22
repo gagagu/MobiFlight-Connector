@@ -1,6 +1,7 @@
 using MobiFlight.Base.Serialization.Json;
 using MobiFlight.OutputConfig;
 using MobiFlight.ProSim;
+using MobiFlight.StarCitizen;
 using MobiFlight.xplane;
 using Newtonsoft.Json;
 
@@ -114,6 +115,25 @@ namespace MobiFlight.Base
         }
     }
 
+    public class StarCitizenSource : Source
+    {
+        public override string SourceType => "STARCITIZEN";
+        public StarCitizenField StarCitizenField { get; set; } = new StarCitizenField();
+
+        public override object Clone()
+        {
+            return new StarCitizenSource
+            {
+                StarCitizenField = (StarCitizenField)StarCitizenField.Clone()
+            };
+        }
+        public override bool Equals(object obj)
+        {
+            return (obj != null) && (obj is StarCitizenSource) &&
+                this.StarCitizenField.Equals((obj as StarCitizenSource).StarCitizenField);
+        }
+    }
+
     /// <summary>
     /// Creates Source instances based on sim type strings.
     /// </summary>
@@ -130,6 +150,8 @@ namespace MobiFlight.Base
                     return new XplaneSource();
                 case "prosim":
                     return new ProSimSource();
+                case "starcitizen":
+                    return new StarCitizenSource();
                 case "p3d":
                 case "fsx":
                     return new FsuipcSource();

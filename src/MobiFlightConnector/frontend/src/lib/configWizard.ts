@@ -68,6 +68,10 @@ export const SourceTypeOptions: SourceTypeOption[] = [
     isAvailable: (settings) => settings.Sim === "xplane",
   },
   {
+    value: "StarCitizenSource",
+    isAvailable: (settings) => settings.Sim === "starcitizen",
+  },
+  {
     value: "VariableSource",
     isAvailable: () => true,
   },

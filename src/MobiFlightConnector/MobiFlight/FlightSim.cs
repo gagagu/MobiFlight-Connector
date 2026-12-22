@@ -15,7 +15,8 @@ namespace MobiFlight
         XPUIPC,
         SIMCONNECT,
         XPLANE,
-        OFFLINE
+        OFFLINE,
+        STARCITIZEN
     }
 
     public enum FlightSimType
@@ -26,7 +27,8 @@ namespace MobiFlight
         FSX,
         P3D,
         XPLANE,
-        MSFS2020
+        MSFS2020,
+        STARCITIZEN
     }
 
     static public class FlightSim
@@ -44,6 +46,7 @@ namespace MobiFlight
             { FlightSimConnectionMethod.SIMCONNECT, "SimConnect" },
             { FlightSimConnectionMethod.XPLANE, "X-Plane (Direct)" },
             { FlightSimConnectionMethod.OFFLINE, "Offline" },
+            { FlightSimConnectionMethod.STARCITIZEN, "Star Citizen Telemetry" },
         };
 
         static public Dictionary<FlightSimType, String> SimNames = new Dictionary<FlightSimType, string>()
@@ -55,7 +58,18 @@ namespace MobiFlight
             { FlightSimType.P3D, "Prepar3D" },
             { FlightSimType.XPLANE, "X-Plane" },
             { FlightSimType.MSFS2020, "MSFS2020" },
+            { FlightSimType.STARCITIZEN, "Star Citizen" },
         };
+
+        /// <summary>
+        /// Name of the game process, "StarCitizen.exe" for every release channel (LIVE, PTU).
+        /// </summary>
+        public const string StarCitizenProcessName = "StarCitizen";
+
+        static public bool IsStarCitizenRunning()
+        {
+            return Process.GetProcessesByName(StarCitizenProcessName).Length > 0;
+        }
 
         static public bool IsAvailable()
         {
@@ -134,6 +148,15 @@ namespace MobiFlight
             {
                 FlightSimConnectionMethod = FlightSimConnectionMethod.WIDECLIENT;
                 FlightSimType = FlightSimType.XPLANE;
+                return true;
+            }
+
+            // Star Citizen comes last: a flight sim running at the same time
+            // keeps deciding which sim type MobiFlight reports
+            if (IsStarCitizenRunning())
+            {
+                FlightSimConnectionMethod = FlightSimConnectionMethod.STARCITIZEN;
+                FlightSimType = FlightSimType.STARCITIZEN;
                 return true;
             }
 

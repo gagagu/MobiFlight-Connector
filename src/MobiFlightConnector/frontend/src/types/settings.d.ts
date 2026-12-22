@@ -29,4 +29,7 @@ export default interface Settings {
   ProSimPort?: number
   ProSimAutoConnectEnabled?: boolean
   ProSimMaxRetryAttempts?: number
+  StarCitizenHost?: string
+  StarCitizenPort?: number
+  StarCitizenAutoConnectEnabled?: boolean
 }

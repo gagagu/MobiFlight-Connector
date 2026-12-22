@@ -8,6 +8,7 @@ import {
   DeviceReference,
 } from "@/types/controller"
 import { vJoyDefinition } from "@/types/controller"
+import { StarCitizenFieldDefinition } from "@/stores/starCitizenFieldStore"
 
 export type AppMessageKey =
   | "StatusBarUpdate"
@@ -32,6 +33,7 @@ export type AppMessageKey =
   | "ScanForInputResult"
   | "MobiFlightVariablesUpdate"
   | "ProSimDataRefDefinitionUpdate"
+  | "StarCitizenFieldDefinitionUpdate"
   | "VJoyDefinitionsUpdate"
   | "LogEntry"
   | "ShutdownConfirmationRequested"
@@ -61,6 +63,7 @@ export type AppMessagePayload =
   | ControllerBindingsUpdate
   | ScanForInputResult
   | ProSimDataRefDefinitionUpdate
+  | StarCitizenFieldDefinitionUpdate
   | VJoyDefinitionsUpdate
   | LogEntry
   | ShutdownConfirmationRequested
@@ -205,6 +208,10 @@ export type MobiFlightVariablesUpdate = {
 
 export type ProSimDataRefDefinitionUpdate = {
   DataRefs: Record<string, ProSimDataRefDefinition>
+}
+
+export type StarCitizenFieldDefinitionUpdate = {
+  Fields: StarCitizenFieldDefinition[]
 }
 
 export type VJoyDefinitionsUpdate = {

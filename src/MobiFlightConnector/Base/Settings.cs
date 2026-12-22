@@ -33,6 +33,13 @@ namespace MobiFlight.Base
         public int ProSimPort { get; set; }
         public bool ProSimAutoConnectEnabled { get; set; }
         public int ProSimMaxRetryAttempts { get; set; }
+        public string StarCitizenHost { get; set; }
+        public int StarCitizenPort { get; set; }
+        // Nullable: settings stored before this option existed must not turn it off.
+        public bool? StarCitizenAutoConnectEnabled { get; set; }
+        // The Star Citizen passphrase is deliberately not part of these settings:
+        // they are sent to the frontend and can be synced to the cloud. It is stored
+        // locally only, see CommandStarCitizenPassphrase.
 
         public Settings()
         {
@@ -78,6 +85,10 @@ namespace MobiFlight.Base
             ProSimPort = settings.ProSimPort;
             ProSimAutoConnectEnabled = settings.ProSimAutoConnectEnabled;
             ProSimMaxRetryAttempts = settings.ProSimMaxRetryAttempts;
+
+            StarCitizenHost = settings.StarCitizenHost;
+            StarCitizenPort = settings.StarCitizenPort;
+            StarCitizenAutoConnectEnabled = settings.StarCitizenAutoConnectEnabled;
         }
 
         internal void ApplyTo(Properties.Settings settings)
@@ -135,6 +146,21 @@ namespace MobiFlight.Base
             if (ProSimMaxRetryAttempts > 0)
             {
                 settings.ProSimMaxRetryAttempts = ProSimMaxRetryAttempts;
+            }
+
+            if (!string.IsNullOrWhiteSpace(StarCitizenHost))
+            {
+                settings.StarCitizenHost = StarCitizenHost.Trim();
+            }
+
+            if (StarCitizenPort > 0 && StarCitizenPort <= 65535)
+            {
+                settings.StarCitizenPort = StarCitizenPort;
+            }
+
+            if (StarCitizenAutoConnectEnabled.HasValue)
+            {
+                settings.StarCitizenAutoConnectEnabled = StarCitizenAutoConnectEnabled.Value;
             }
         }
     }

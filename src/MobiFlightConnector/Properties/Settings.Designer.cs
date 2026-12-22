@@ -662,6 +662,54 @@ namespace MobiFlight.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("127.0.0.1")]
+        public string StarCitizenHost {
+            get {
+                return ((string)(this["StarCitizenHost"]));
+            }
+            set {
+                this["StarCitizenHost"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2942")]
+        public int StarCitizenPort {
+            get {
+                return ((int)(this["StarCitizenPort"]));
+            }
+            set {
+                this["StarCitizenPort"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool StarCitizenAutoConnectEnabled {
+            get {
+                return ((bool)(this["StarCitizenAutoConnectEnabled"]));
+            }
+            set {
+                this["StarCitizenAutoConnectEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string StarCitizenPassphrase {
+            get {
+                return ((string)(this["StarCitizenPassphrase"]));
+            }
+            set {
+                this["StarCitizenPassphrase"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool LegacySettingsMigrated {
             get {

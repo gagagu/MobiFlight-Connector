@@ -10,6 +10,7 @@ import {
   ServoConfig,
   ShiftRegisterConfig,
   SimConnectSource,
+  StarCitizenSource,
   StepperConfig,
   VariableSource,
   XplaneSource,
@@ -47,6 +48,12 @@ export const SourceDefaults = {
   createProSimSource: (): ProSimSource => ({
     Type: "ProSimSource",
     ProSimDataRef: {
+      Path: "",
+    },
+  }),
+  createStarCitizenSource: (): StarCitizenSource => ({
+    Type: "StarCitizenSource",
+    StarCitizenField: {
       Path: "",
     },
   }),

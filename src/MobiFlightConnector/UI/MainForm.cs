@@ -1588,6 +1588,11 @@ namespace MobiFlight.UI
                     SimProcessDetectedToolStripMenuItem.Image = Properties.Resources.check;
                     break;
 
+                case FlightSimType.STARCITIZEN:
+                    SimProcessDetectedToolStripMenuItem.Text = "Star Citizen Detected";
+                    SimProcessDetectedToolStripMenuItem.Image = Properties.Resources.check;
+                    break;
+
                 case FlightSimType.UNKNOWN:
                     SimProcessDetectedToolStripMenuItem.Text = "Unkown Detected";
                     SimProcessDetectedToolStripMenuItem.Image = Properties.Resources.module_unknown;
@@ -1718,6 +1723,11 @@ namespace MobiFlight.UI
                 proSimToolStripMenuItem.Enabled = true;
                 Log.Instance.log("Connected to ProSim", LogSeverity.Info);
             }
+            else if (sender is StarCitizen.StarCitizenCacheInterface)
+            {
+                // no status menu entry of its own yet, the general sim icon above shows the connection
+                Log.Instance.log("Connected to Star Citizen telemetry", LogSeverity.Info);
+            }
 
             UpdateSeparatorInStatusMenu();
         }
@@ -1766,6 +1776,11 @@ namespace MobiFlight.UI
             {
                 ShowConnectionLost("ProSim", i18n._tr("uiMessageProSimConnectionLost"));
                 UpdateProSimStatusIcon();
+            }
+            else if (sender is StarCitizen.StarCitizenCacheInterface)
+            {
+                ShowConnectionLost("Star Citizen", i18n._tr("uiMessageStarCitizenConnectionLost"));
+                SimConnectionIconStatusToolStripStatusLabel.Image = Properties.Resources.warning;
             }
             else
             {
@@ -3090,6 +3105,11 @@ namespace MobiFlight.UI
                         .Any(x => x is OutputConfigItem && (x as OutputConfigItem)?.Source is ProSimSource) ||
                          configItems
                         .Any(x => x is InputConfigItem && (x as InputConfigItem)?.GetInputActionsByType(typeof(ProSimInputAction)).Count > 0);
+            }
+            else if (type is StarCitizenSource)
+            {
+                result = configItems
+                        .Any(x => x is OutputConfigItem && (x as OutputConfigItem)?.Source is StarCitizenSource);
             }
             return result;
         }

@@ -26,7 +26,7 @@ const ProjectSimAndFeatures = ({
       </div>
       {/* Flight Simulator Selection */}
       <div className="flex flex-row gap-4 px-3">
-        {["msfs", "xplane", "p3d", "fsx"].map((sim) => (
+        {["msfs", "xplane", "p3d", "fsx", "starcitizen"].map((sim) => (
           <div
             role="radio"
             aria-checked={simSettings.Sim === sim}

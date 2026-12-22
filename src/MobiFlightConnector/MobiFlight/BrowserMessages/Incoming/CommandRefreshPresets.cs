@@ -8,7 +8,9 @@ namespace MobiFlight.BrowserMessages.Incoming
         [EnumMember(Value = "prosim")]
         PROSIM,
         [EnumMember(Value = "vjoy")]
-        VJOY
+        VJOY,
+        [EnumMember(Value = "starcitizen")]
+        STARCITIZEN
     }
     public class CommandRefreshPresets
     {
