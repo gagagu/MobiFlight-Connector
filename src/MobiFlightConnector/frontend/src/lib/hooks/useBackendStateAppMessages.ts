@@ -16,6 +16,7 @@ import {
   ProjectStatus,
   ProSimDataRefDefinitionUpdate,
   StarCitizenFieldDefinitionUpdate,
+  StarCitizenActionDefinitionUpdate,
   RecentProjects,
   ConfigListUndoState,
   ProfileMoveUndone,
@@ -38,6 +39,7 @@ import { Controller } from "@/types/controller"
 import { useVariableStore } from "@/stores/variableStore"
 import { useProSimDataRefStore } from "@/stores/prosimDataRefStore"
 import { useStarCitizenFieldStore } from "@/stores/starCitizenFieldStore"
+import { useStarCitizenActionStore } from "@/stores/starCitizenActionStore"
 import { useLogsStore } from "@/stores/logsStore"
 import { useQueryClient } from "@tanstack/react-query"
 import { useHistoryStore } from "@/stores/historyStore"
@@ -59,6 +61,7 @@ export const useBackendStateAppMessages = () => {
   const { setVariables } = useVariableStore()
   const { setDataRefs } = useProSimDataRefStore()
   const { setFields: setStarCitizenFields } = useStarCitizenFieldStore()
+  const { setActions: setStarCitizenActions } = useStarCitizenActionStore()
 
   const setHubHopState = useHubHopStateActions()
   const auth = useAuth()
@@ -209,6 +212,11 @@ export const useBackendStateAppMessages = () => {
   useAppMessage("StarCitizenFieldDefinitionUpdate", (message) => {
     const update = message.payload as StarCitizenFieldDefinitionUpdate
     setStarCitizenFields(update.Fields ?? [])
+  })
+
+  useAppMessage("StarCitizenActionDefinitionUpdate", (message) => {
+    const update = message.payload as StarCitizenActionDefinitionUpdate
+    setStarCitizenActions(update.Actions ?? [])
   })
 
   useAppMessage("LogEntry", (message) => {

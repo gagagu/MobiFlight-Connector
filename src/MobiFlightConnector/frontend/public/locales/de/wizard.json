@@ -379,6 +379,10 @@
             "label": "MobiFlight - Virtueller Joystick (vJoy)",
             "short": "vJoy"
           },
+          "StarCitizenInputAction": {
+            "label": "Star Citizen - Spielaktion",
+            "short": "Star Citizen"
+          },
           "FsuipcOffsetInputAction": {
             "label": "FSUIPC - Offset",
             "short": "Offset"
@@ -546,6 +550,28 @@
           "AxisValueLabel": "Achsenwert",
           "ControllerLabel": "vJoy Joystick {{index}}",
           "None": "Keiner"
+        },
+        "StarCitizen": {
+          "ListTitle": "Spielaktion auswählen",
+          "ListDescription": "Die Aktionen, die das laufende Spiel annimmt. Kampfaktionen sind nicht dabei.",
+          "FilterPlaceholder": "Aktionen filtern, z. B. landing oder power",
+          "FilterNoResults": "Keine Aktion passt zu diesem Filter.",
+          "Found": "{{count}} Aktion(en) gefunden",
+          "Loading": "Die Liste der Aktionen wird vom Spiel geladen...",
+          "NoActions": "Das Spiel sendet keine Aktionen. Starte Star Citizen, setz dich in ein Schiff und schalte unter Options > Comms, FOIP, VR & Head Tracking „Game Telemetry Actions“ ein.",
+          "Refresh": "Aktionen neu laden",
+          "Holdable": "haltbar",
+          "DetailsTitle": "Aktion",
+          "DetailsDescription": "Die Aktion wird an das Spiel gesendet, wenn dieses Ereignis eintritt. Du kannst den Aktionsnamen auch eintippen.",
+          "ActionLabel": "Spielaktion",
+          "NoActionSelected": "Keine Aktion ausgewählt",
+          "UnknownAction": "Das Spiel bietet diese Aktion gerade nicht an.",
+          "HoldLabel": "Halten für",
+          "HoldNotAllowed": "Diese Aktion kann nicht gehalten werden. Setze die Zeit auf 0.",
+          "CopyList": "Liste kopieren",
+          "Copied": "Kopiert",
+          "CopyListHint": "Kopiert alle Aktionen aus dem Spiel. In Excel einfügen ergibt eine Tabelle.",
+          "CopyHeader": "Aktion\tKategorie\tHalten"
         },
         "Keyboard": {
           "Title": "Schritt 2 - Tastatureingabe konfigurieren",

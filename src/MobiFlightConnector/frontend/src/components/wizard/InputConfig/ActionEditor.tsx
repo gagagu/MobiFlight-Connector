@@ -16,6 +16,7 @@ import { ProSimPresetPanel } from "@/components/wizard/common/ProSimPresetPanel"
 import RetriggerPanel from "@/components/wizard/InputConfig/InputActions/RetriggerPanel"
 import { VariablePanel } from "@/components/wizard/common/VariablePanel"
 import VJoyInputActionPanel from "@/components/wizard/InputConfig/InputActions/VJoyInputActionPanel"
+import StarCitizenInputActionPanel from "@/components/wizard/InputConfig/InputActions/StarCitizenInputActionPanel"
 import XplanePresetPanel from "@/components/wizard/common/XplanePresetPanel"
 import { ActionTypeOptions } from "@/lib/configWizard"
 import {
@@ -32,6 +33,7 @@ import {
   MsfsInputAction,
   PmdgEventIdInputAction,
   ProSimInputAction,
+  StarCitizenInputAction,
   VJoyInputAction,
   XplaneInputAction,
 } from "@/types/config"
@@ -140,6 +142,12 @@ export const ActionSummary = ({ action }: ActionSummaryProps) => {
             variant="summary"
             adapter={proSimInputActionAdapter}
             config={action as ProSimInputAction}
+          />
+        )}
+        {selectedActionType?.value === "StarCitizenInputAction" && (
+          <StarCitizenInputActionPanel
+            variant="summary"
+            config={action as StarCitizenInputAction}
           />
         )}
         {selectedActionType?.value === "LuaMacroInputAction" && (
@@ -277,6 +285,16 @@ const ActionPanel = ({
           adapter={proSimInputActionAdapter}
           config={action as ProSimInputAction}
           onConfigChange={(c) => onActionChange(c)}
+        />
+      )
+    case "StarCitizenInputAction":
+      return (
+        <StarCitizenInputActionPanel
+          variant="details"
+          config={action as StarCitizenInputAction}
+          onConfigChange={(config) =>
+            onActionChange(config, "Dialog.History.Action.Changed")
+          }
         />
       )
     case "LuaMacroInputAction":
@@ -484,6 +502,19 @@ const ActionEditor = ({
             Expression: "$",
           },
         } as MobiFlightVariableAction,
+        undefined,
+        actionLabel,
+      )
+      return
+    }
+
+    if (option.value === "StarCitizenInputAction") {
+      onActionChange(
+        {
+          Type: "StarCitizenInputAction",
+          ActionName: "",
+          HoldMs: 0,
+        } as StarCitizenInputAction,
         undefined,
         actionLabel,
       )

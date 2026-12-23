@@ -46,6 +46,7 @@ const actionTypeOptionLabels = {
   MSFS2020CustomInputAction: "Microsoft Flight Simulator (all versions)",
   XplaneInputAction: "X-Plane (all versions)",
   ProSimInputAction: "ProSim",
+  StarCitizenInputAction: "Star Citizen - Game action",
   VariableInputAction: "MobiFlight - Variable",
   RetriggerInputAction: "MobiFlight - Retrigger switches",
   KeyInputAction: "MobiFlight - Keyboard Input",
@@ -3285,6 +3286,10 @@ test.describe("Input Config Wizard - Action Type Panel", () => {
         Sim: "fsx",
         Features: { ProSim: false, FSUIPC: true },
       },
+      {
+        Sim: "starcitizen",
+        Features: { ProSim: false, FSUIPC: false },
+      },
     ]
     const inputActionOption = ActionTypeOptions
 
@@ -4834,6 +4839,210 @@ test.describe("Input Config Wizard - X-Plane Input Action Panel", () => {
     resolvePresetsLoading()
 
     await expect(loadingSpinner).toBeHidden()
+  })
+})
+
+test.describe("Input Config Wizard - Star Citizen Input Action Panel", () => {
+  const starCitizenProject: Partial<Project> = {
+    Sim: "starcitizen",
+    Features: { FSUIPC: false, ProSim: false },
+  }
+
+  // The backend asks the running game for this list
+  const publishStarCitizenActions = async (configListPage: ConfigListPage) => {
+    await configListPage.mobiFlightPage.publishMessage({
+      key: "StarCitizenActionDefinitionUpdate",
+      payload: {
+        Actions: [
+          {
+            Name: "v_deploy_landing_system",
+            Category: "spaceship_general",
+            Holdable: false,
+          },
+          {
+            Name: "v_retract_landing_system",
+            Category: "spaceship_general",
+            Holdable: false,
+          },
+          {
+            Name: "v_invoke_ping",
+            Category: "spaceship_radar",
+            Holdable: true,
+          },
+        ],
+      },
+    })
+  }
+
+  const createStarCitizenActionAndReturnEditor = async (
+    configListPage: ConfigListPage,
+    page: Page,
+  ) => {
+    const actionEditor = await CreateNewInputConfigItemAndReturnActionEditor(
+      configListPage,
+      page,
+      "Button",
+      "On Press",
+      starCitizenProject,
+    )
+    await configListPage.mobiFlightPage.trackCommand("CommandRefreshPresets")
+
+    const actionTypeComboBox = actionEditor.getByTestId("action-type-combobox")
+    await actionTypeComboBox.click()
+    await page
+      .getByRole("option", { name: "Star Citizen - Game action", exact: true })
+      .click()
+    return actionEditor
+  }
+
+  const saveAndReturnOnPress = async (
+    configListPage: ConfigListPage,
+    page: Page,
+  ) => {
+    await page.getByRole("button", { name: "Done" }).click()
+    await configListPage.mobiFlightPage.trackCommand("CommandUpdateConfigItem")
+    await page.getByRole("button", { name: "Apply changes" }).click()
+    const commands = await configListPage.mobiFlightPage.getTrackedCommands()
+    return commands?.pop()?.payload.item.button?.onPress
+  }
+
+  test("Asks for the game actions and explains an empty list", async ({
+    configListPage,
+    page,
+  }) => {
+    const actionEditor = await createStarCitizenActionAndReturnEditor(
+      configListPage,
+      page,
+    )
+
+    const commands = await configListPage.mobiFlightPage.getTrackedCommands()
+    expect(commands?.map((c) => c.payload)).toContainEqual({
+      type: "starcitizen-actions",
+    })
+    await expect(actionEditor.getByTestId("starcitizen-no-actions")).toHaveText(
+      "Loading the list of actions from the game...",
+    )
+
+    // the game is running but sends no actions
+    await configListPage.mobiFlightPage.publishMessage({
+      key: "StarCitizenActionDefinitionUpdate",
+      payload: { Actions: [] },
+    })
+    await expect(
+      actionEditor.getByTestId("starcitizen-no-actions"),
+    ).toContainText('turn on "Game Telemetry Actions"')
+
+    // asking again
+    await configListPage.mobiFlightPage.trackCommand("CommandRefreshPresets")
+    await actionEditor
+      .getByRole("button", { name: "Load actions again" })
+      .click()
+    const again = await configListPage.mobiFlightPage.getTrackedCommands()
+    expect(again?.map((c) => c.payload)).toContainEqual({
+      type: "starcitizen-actions",
+    })
+  })
+
+  test("Selecting a game action is saved correctly", async ({
+    configListPage,
+    page,
+  }) => {
+    const actionEditor = await createStarCitizenActionAndReturnEditor(
+      configListPage,
+      page,
+    )
+    await publishStarCitizenActions(configListPage)
+
+    await expect(actionEditor.getByText("3 action(s) found")).toBeVisible()
+    await actionEditor.getByTestId("starcitizen-action-filter").fill("deploy")
+    await expect(actionEditor.getByText("1 action(s) found")).toBeVisible()
+    await actionEditor
+      .getByRole("listitem")
+      .filter({ hasText: "v_deploy_landing_system" })
+      .click()
+
+    await expect(
+      actionEditor.getByTestId("starcitizen-action-name"),
+    ).toHaveValue("v_deploy_landing_system")
+    // not holdable: no hold time to set
+    await expect(
+      actionEditor.getByTestId("starcitizen-hold-ms"),
+    ).not.toBeVisible()
+
+    expect(await saveAndReturnOnPress(configListPage, page)).toEqual({
+      Type: "StarCitizenInputAction",
+      ActionName: "v_deploy_landing_system",
+      HoldMs: 0,
+    })
+  })
+
+  test("A holdable action can be held", async ({ configListPage, page }) => {
+    const actionEditor = await createStarCitizenActionAndReturnEditor(
+      configListPage,
+      page,
+    )
+    await publishStarCitizenActions(configListPage)
+
+    await actionEditor
+      .getByRole("listitem")
+      .filter({ hasText: "v_invoke_ping" })
+      .click()
+    const holdInput = actionEditor.getByTestId("starcitizen-hold-ms")
+    await expect(holdInput).toBeVisible()
+
+    // the game allows at most 10 seconds
+    await holdInput.fill("25000")
+    await expect(holdInput).toHaveValue("10000")
+    await holdInput.fill("1500")
+
+    expect(await saveAndReturnOnPress(configListPage, page)).toEqual({
+      Type: "StarCitizenInputAction",
+      ActionName: "v_invoke_ping",
+      HoldMs: 1500,
+    })
+  })
+
+  test("An action the game does not offer is pointed out", async ({
+    configListPage,
+    page,
+  }) => {
+    const actionEditor = await createStarCitizenActionAndReturnEditor(
+      configListPage,
+      page,
+    )
+    await publishStarCitizenActions(configListPage)
+
+    await actionEditor
+      .getByTestId("starcitizen-action-name")
+      .fill("v_does_not_exist")
+    await expect(actionEditor.getByRole("alert")).toHaveText(
+      "The game does not offer this action right now.",
+    )
+  })
+
+  test("The action list can be copied for Excel", async ({
+    configListPage,
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    const actionEditor = await createStarCitizenActionAndReturnEditor(
+      configListPage,
+      page,
+    )
+    await publishStarCitizenActions(configListPage)
+
+    const copyButton = actionEditor.getByTestId("starcitizen-copy-list")
+    await copyButton.click()
+    await expect(copyButton).toContainText("Copied")
+
+    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    expect(copied.split("\r\n")).toEqual([
+      "Action\tCategory\tHold",
+      "v_deploy_landing_system\tspaceship_general\t",
+      "v_retract_landing_system\tspaceship_general\t",
+      "v_invoke_ping\tspaceship_radar\tcan be held",
+    ])
   })
 })
 
@@ -7229,8 +7438,12 @@ test.describe("Input Config Wizard - Action Binding Panels", () => {
     )
 
     for (const { actionTypeOption, actionTypeLabel } of actionTypeOptions) {
+      const simForAction: Record<string, Project["Sim"]> = {
+        XplaneInputAction: "xplane",
+        StarCitizenInputAction: "starcitizen",
+      }
       const projectOptions = {
-        Sim: actionTypeOption != "XplaneInputAction" ? "msfs" : "xplane",
+        Sim: simForAction[actionTypeOption] ?? "msfs",
       } as Partial<Project>
       const actionEditor = await CreateNewInputConfigItemAndReturnActionEditor(
         configListPage,

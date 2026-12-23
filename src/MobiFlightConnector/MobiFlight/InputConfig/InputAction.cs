@@ -15,6 +15,7 @@ namespace MobiFlight.InputConfig
         public MobiFlightCacheInterface moduleCache;
         public XplaneCacheInterface xplaneCache;
         public ProSimCacheInterface proSimCache;
+        public StarCitizen.StarCitizenCacheInterface starCitizenCache;
         public JoystickManager joystickManager;
     }
 

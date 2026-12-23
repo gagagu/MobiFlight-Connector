@@ -188,7 +188,8 @@ namespace MobiFlight.Base
             else if (type is StarCitizenSource)
             {
                 result = configItems
-                        .Any(x => x is OutputConfigItem && (x as OutputConfigItem)?.Source is StarCitizenSource);
+                        .Any(x => (x is OutputConfigItem && (x as OutputConfigItem)?.Source is StarCitizenSource) ||
+                                  (x is InputConfigItem && (x as InputConfigItem)?.GetInputActionsByType(typeof(StarCitizenInputAction)).Count > 0));
             }
             return result;
         }

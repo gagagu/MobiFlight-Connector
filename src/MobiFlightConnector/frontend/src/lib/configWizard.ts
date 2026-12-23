@@ -16,6 +16,10 @@ export const ActionTypeOptions: ActionTypeOption[] = [
     isAvailable: (settings) => settings.Features?.ProSim ?? false,
   },
   {
+    value: "StarCitizenInputAction",
+    isAvailable: (settings) => settings.Sim === "starcitizen",
+  },
+  {
     value: "VariableInputAction",
     isAvailable: () => true,
   },

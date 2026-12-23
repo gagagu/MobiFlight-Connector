@@ -253,6 +253,7 @@ namespace MobiFlight
             this.starCitizenCache.Connected += new EventHandler(starCitizen_Connected);
             this.starCitizenCache.Closed += new EventHandler(starCitizen_Closed);
             this.starCitizenCache.AircraftChanged += new EventHandler<string>(sim_AircraftChanged);
+            this.starCitizenCache.ActionDefinitionsChanged += (s, e) => PublishStarCitizenActionDefinitions();
 
 #if ARCAZE
             arcazeCache.OnAvailable += new EventHandler(ModuleCache_Available);
@@ -995,6 +996,12 @@ namespace MobiFlight
                 {
                     PublishStarCitizenFieldDefinitions();
                 }
+                else if (message.type == PresetType.STARCITIZEN_ACTIONS)
+                {
+                    // send what is known now, and ask the game again in case "Game Telemetry Actions" was just turned on
+                    PublishStarCitizenActionDefinitions();
+                    starCitizenCache.RefreshActionDefinitions();
+                }
             });
 
             MessageExchange.Instance.SubscribeOnUiThread<CommandStarCitizenPassphrase>((message) =>
@@ -1325,6 +1332,24 @@ namespace MobiFlight
         }
 
         /// <summary>
+        /// Sends the list of game actions to the config wizard. The list comes from the running game.
+        /// </summary>
+        private void PublishStarCitizenActionDefinitions()
+        {
+            try
+            {
+                MessageExchange.Instance.Publish(new StarCitizenActionDefinitionUpdate()
+                {
+                    Actions = starCitizenCache.GetActionDefinitions().ToArray()
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Instance.log($"Error publishing Star Citizen action definitions: {ex.Message}", LogSeverity.Error);
+            }
+        }
+
+        /// <summary>
         /// Sends the list of telemetry values to the config wizard.
         /// The list comes from the telemetry schema and needs no connection to the game.
         /// </summary>
@@ -1423,7 +1448,8 @@ namespace MobiFlight
                     mobiFlightCache,
                     proSimCache,
                     joystickManager,
-                    arcazeCache
+                    arcazeCache,
+                    starCitizenCache
                 );
             }
         }

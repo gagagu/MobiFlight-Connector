@@ -9,6 +9,7 @@ import {
 } from "@/types/controller"
 import { vJoyDefinition } from "@/types/controller"
 import { StarCitizenFieldDefinition } from "@/stores/starCitizenFieldStore"
+import { StarCitizenActionDefinition } from "@/stores/starCitizenActionStore"
 
 export type AppMessageKey =
   | "StatusBarUpdate"
@@ -34,6 +35,7 @@ export type AppMessageKey =
   | "MobiFlightVariablesUpdate"
   | "ProSimDataRefDefinitionUpdate"
   | "StarCitizenFieldDefinitionUpdate"
+  | "StarCitizenActionDefinitionUpdate"
   | "VJoyDefinitionsUpdate"
   | "LogEntry"
   | "ShutdownConfirmationRequested"
@@ -64,6 +66,7 @@ export type AppMessagePayload =
   | ScanForInputResult
   | ProSimDataRefDefinitionUpdate
   | StarCitizenFieldDefinitionUpdate
+  | StarCitizenActionDefinitionUpdate
   | VJoyDefinitionsUpdate
   | LogEntry
   | ShutdownConfirmationRequested
@@ -208,6 +211,10 @@ export type MobiFlightVariablesUpdate = {
 
 export type ProSimDataRefDefinitionUpdate = {
   DataRefs: Record<string, ProSimDataRefDefinition>
+}
+
+export type StarCitizenActionDefinitionUpdate = {
+  Actions: StarCitizenActionDefinition[]
 }
 
 export type StarCitizenFieldDefinitionUpdate = {

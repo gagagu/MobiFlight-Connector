@@ -10,7 +10,9 @@ namespace MobiFlight.BrowserMessages.Incoming
         [EnumMember(Value = "vjoy")]
         VJOY,
         [EnumMember(Value = "starcitizen")]
-        STARCITIZEN
+        STARCITIZEN,
+        [EnumMember(Value = "starcitizen-actions")]
+        STARCITIZEN_ACTIONS
     }
     public class CommandRefreshPresets
     {

@@ -19,6 +19,7 @@ namespace MobiFlight.Execution
         private readonly XplaneCacheInterface _xplaneCache;
         private readonly MobiFlightCache _mobiFlightCache;
         private readonly ProSim.ProSimCacheInterface _proSimCache;
+        private readonly StarCitizen.StarCitizenCacheInterface _starCitizenCache;
         private readonly JoystickManager _joystickManager;
         private readonly ArcazeCache _arcazeCache;
         private readonly Dictionary<string, List<InputConfigItem>> inputCache = new Dictionary<string, List<InputConfigItem>>();
@@ -32,7 +33,8 @@ namespace MobiFlight.Execution
             MobiFlightCache mobiFlightCache,
             ProSim.ProSimCacheInterface proSimCache,
             JoystickManager joystickManager,
-            ArcazeCache arcazeCache)
+            ArcazeCache arcazeCache,
+            StarCitizen.StarCitizenCacheInterface starCitizenCache = null)
         {
             _configItems = configItems;
             _inputActionExecutionCache = inputActionExecutionCache;
@@ -43,6 +45,7 @@ namespace MobiFlight.Execution
             _joystickManager = joystickManager;
             _arcazeCache = arcazeCache;
             _proSimCache = proSimCache;
+            _starCitizenCache = starCitizenCache;
         }
 
         public void ClearCache()
@@ -325,6 +328,7 @@ namespace MobiFlight.Execution
                 xplaneCache = _xplaneCache,
                 moduleCache = _mobiFlightCache,
                 proSimCache = _proSimCache,
+                starCitizenCache = _starCitizenCache,
                 joystickManager = _joystickManager
             };
         }

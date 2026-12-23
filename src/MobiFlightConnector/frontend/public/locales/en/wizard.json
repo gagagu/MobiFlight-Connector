@@ -379,6 +379,10 @@
             "label": "MobiFlight - Virtual Joystick input (vJoy)",
             "short": "vJoy"
           },
+          "StarCitizenInputAction": {
+            "label": "Star Citizen - Game action",
+            "short": "Star Citizen"
+          },
           "FsuipcOffsetInputAction": {
             "label": "FSUIPC - Offset",
             "short": "FSUIPC Offset"
@@ -546,6 +550,28 @@
           "AxisValueLabel": "Axis value",
           "ControllerLabel": "vJoy Joystick {{index}}",
           "None": "None"
+        },
+        "StarCitizen": {
+          "ListTitle": "Select game action",
+          "ListDescription": "The actions the running game accepts. Combat actions are not part of the list.",
+          "FilterPlaceholder": "Filter actions, e.g. landing or power",
+          "FilterNoResults": "No action matches this filter.",
+          "Found": "{{count}} action(s) found",
+          "Loading": "Loading the list of actions from the game...",
+          "NoActions": "The game sends no actions. Start Star Citizen, sit in a ship and turn on \"Game Telemetry Actions\" under Options > Comms, FOIP, VR & Head Tracking.",
+          "Refresh": "Load actions again",
+          "Holdable": "can be held",
+          "DetailsTitle": "Action",
+          "DetailsDescription": "The action is sent to the game when this event happens. You can also type the action id.",
+          "ActionLabel": "Game action",
+          "NoActionSelected": "No action selected",
+          "UnknownAction": "The game does not offer this action right now.",
+          "HoldLabel": "Hold for",
+          "HoldNotAllowed": "This action cannot be held. Set the time to 0.",
+          "CopyList": "Copy list",
+          "Copied": "Copied",
+          "CopyListHint": "Copies all actions from the game. Paste into Excel to get a table.",
+          "CopyHeader": "Action\tCategory\tHold"
         },
         "Keyboard": {
           "Title": "Step 2 - Configure Keyboard Input",

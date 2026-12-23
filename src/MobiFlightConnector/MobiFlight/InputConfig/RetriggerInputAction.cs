@@ -9,6 +9,12 @@ namespace MobiFlight.InputConfig
         public const String TYPE = "RetriggerInputAction";
         DateTime lastExecution = DateTime.MinValue;
 
+        /// <summary>
+        /// When switches were last retriggered by any instance. Actions that must only follow a
+        /// deliberate player input (Star Citizen) stay silent right after a retrigger.
+        /// </summary>
+        public static DateTime LastExecution { get; private set; } = DateTime.MinValue;
+
         public override object Clone()
         {
             RetriggerInputAction clone = new RetriggerInputAction();
@@ -33,6 +39,7 @@ namespace MobiFlight.InputConfig
         {
             // only execute if not happened last 1 seconds
             if (DateTime.Now.Ticks  - lastExecution.Ticks < 50000000) return;
+            LastExecution = DateTime.Now;
 
             foreach (MobiFlightModule module in cacheCollection.moduleCache.GetModules()) 
             {
@@ -44,6 +51,7 @@ namespace MobiFlight.InputConfig
             }
 
             lastExecution = DateTime.Now;
+            LastExecution = lastExecution;
         }
 
         public override bool Equals(object obj)

@@ -379,6 +379,10 @@
             "label": "MobiFlight - Joystick virtual (vJoy)",
             "short": "vJoy"
           },
+          "StarCitizenInputAction": {
+            "label": "Star Citizen - Acción del juego",
+            "short": "Star Citizen"
+          },
           "FsuipcOffsetInputAction": {
             "label": "FSUIPC - Offset",
             "short": "Offset"
@@ -546,6 +550,28 @@
           "AxisValueLabel": "Valor del eje",
           "ControllerLabel": "vJoy Joystick {{index}}",
           "None": "Ninguno"
+        },
+        "StarCitizen": {
+          "ListTitle": "Seleccionar acción del juego",
+          "ListDescription": "Las acciones que acepta el juego en ejecución. Las acciones de combate no están incluidas.",
+          "FilterPlaceholder": "Filtrar acciones, p. ej. landing o power",
+          "FilterNoResults": "Ninguna acción coincide con este filtro.",
+          "Found": "{{count}} acción(es) encontrada(s)",
+          "Loading": "Cargando la lista de acciones del juego...",
+          "NoActions": "El juego no envía acciones. Inicia Star Citizen, siéntate en una nave y activa «Game Telemetry Actions» en Options > Comms, FOIP, VR & Head Tracking.",
+          "Refresh": "Volver a cargar acciones",
+          "Holdable": "se puede mantener",
+          "DetailsTitle": "Acción",
+          "DetailsDescription": "La acción se envía al juego cuando ocurre este evento. También puedes escribir el identificador de la acción.",
+          "ActionLabel": "Acción del juego",
+          "NoActionSelected": "Ninguna acción seleccionada",
+          "UnknownAction": "El juego no ofrece esta acción en este momento.",
+          "HoldLabel": "Mantener durante",
+          "HoldNotAllowed": "Esta acción no se puede mantener. Pon el tiempo a 0.",
+          "CopyList": "Copiar lista",
+          "Copied": "Copiado",
+          "CopyListHint": "Copia todas las acciones del juego. Pégalas en Excel para obtener una tabla.",
+          "CopyHeader": "Acción\tCategoría\tMantener"
         },
         "Keyboard": {
           "Title": "Paso 2 - Configurar entrada de teclado",

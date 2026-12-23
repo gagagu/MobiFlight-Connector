@@ -4,6 +4,7 @@ using Sc.Game.Telemetry.V1;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -29,6 +30,10 @@ namespace MobiFlight.StarCitizen
         public event EventHandler Connected;
         public event EventHandler ConnectionLost;
         public event EventHandler<string> AircraftChanged;
+        public event EventHandler ActionDefinitionsChanged;
+
+        // the game limits a hold to 10 seconds
+        public const uint MaxHoldMs = 10000;
 
         private readonly object connectionLock = new object();
         private readonly StarCitizenFieldResolver resolver = new StarCitizenFieldResolver(TelemetryStreamResponse.Descriptor);
@@ -44,6 +49,12 @@ namespace MobiFlight.StarCitizen
         private SynchronizationContext eventContext;
         private string vehicleName = "";
         private string lastFailure = "";
+
+        // set while a stream is open, so actions can use the same connection
+        private volatile GameTelemetryService.GameTelemetryServiceClient activeClient;
+        private volatile Metadata activeHeaders;
+        private volatile IList<StarCitizenActionDefinition> actionDefinitions = new List<StarCitizenActionDefinition>();
+        private string lastActionFailure = "";
 
         public bool IsConnected()
         {
@@ -139,6 +150,8 @@ namespace MobiFlight.StarCitizen
                 {
                     var client = new GameTelemetryService.GameTelemetryServiceClient(channel);
                     var headers = new Metadata { { "authorization", "Bearer " + passphrase } };
+                    activeClient = client;
+                    activeHeaders = headers;
 
                     using (var call = client.TelemetryStream(new TelemetryStreamRequest(), headers, cancellationToken: token))
                     {
@@ -183,6 +196,7 @@ namespace MobiFlight.StarCitizen
                 connected = true;
                 lastFailure = "";
                 Raise(() => Connected?.Invoke(this, EventArgs.Empty));
+                RefreshActionDefinitions();
             }
 
             // The ship takes the role the aircraft has in the flight sims.
@@ -201,6 +215,8 @@ namespace MobiFlight.StarCitizen
             connected = false;
             latestFrame = null;
             vehicleName = "";
+            activeClient = null;
+            activeHeaders = null;
 
             if (closedByUs)
             {
@@ -216,6 +232,123 @@ namespace MobiFlight.StarCitizen
             }
 
             if (wasConnected) Raise(() => ConnectionLost?.Invoke(this, EventArgs.Empty));
+        }
+
+        public IList<StarCitizenActionDefinition> GetActionDefinitions()
+        {
+            return actionDefinitions;
+        }
+
+        public void RefreshActionDefinitions()
+        {
+            var client = activeClient;
+            var headers = activeHeaders;
+            if (client == null || headers == null) return;
+
+            Task.Run(async () =>
+            {
+                List<StarCitizenActionDefinition> list;
+                try
+                {
+                    var response = await client.ListTriggerableActionsAsync(new ListTriggerableActionsRequest(), headers).ResponseAsync.ConfigureAwait(false);
+                    list = response.Actions
+                        .Select(a => new StarCitizenActionDefinition { Name = a.ActionName, Category = a.Category, Holdable = a.Holdable })
+                        .OrderBy(a => a.Category, StringComparer.Ordinal)
+                        .ThenBy(a => a.Name, StringComparer.Ordinal)
+                        .ToList();
+                }
+                catch (Exception ex)
+                {
+                    Log.Instance.log($"Star Citizen: could not read the list of game actions: {ex.Message}", LogSeverity.Warn);
+                    list = new List<StarCitizenActionDefinition>();
+                }
+
+                if (list.Count == 0)
+                {
+                    Log.Instance.log("Star Citizen: the game offers no actions. Is \"Game Telemetry Actions\" turned on in the game options?", LogSeverity.Info);
+                }
+                else
+                {
+                    Log.Instance.log($"Star Citizen: the game offers {list.Count} actions.", LogSeverity.Debug);
+                }
+
+                actionDefinitions = list;
+                Raise(() => ActionDefinitionsChanged?.Invoke(this, EventArgs.Empty));
+            });
+        }
+
+        public void TriggerAction(string actionName, uint holdMs)
+        {
+            if (string.IsNullOrWhiteSpace(actionName)) return;
+
+            var client = activeClient;
+            var headers = activeHeaders;
+            if (client == null || headers == null || !connected)
+            {
+                Log.Instance.log($"Star Citizen: action \"{actionName}\" not sent, not connected to the game.", LogSeverity.Debug);
+                return;
+            }
+
+            var request = new TriggerGameActionRequest { ActionName = actionName.Trim() };
+            if (holdMs > 0) request.HoldMs = Math.Min(holdMs, MaxHoldMs);
+
+            Task.Run(async () =>
+            {
+                try
+                {
+                    var response = await client.TriggerGameActionAsync(request, headers).ResponseAsync.ConfigureAwait(false);
+                    ReportActionResult(request.ActionName, response.Status, response.Message);
+                }
+                catch (Exception ex)
+                {
+                    ReportActionFailure($"Star Citizen: action \"{request.ActionName}\" failed: {ex.Message}", LogSeverity.Warn);
+                }
+            });
+        }
+
+        private void ReportActionResult(string actionName, TriggerGameActionStatus status, string message)
+        {
+            var detail = string.IsNullOrWhiteSpace(message) ? "" : $" ({message})";
+
+            switch (status)
+            {
+                case TriggerGameActionStatus.Ok:
+                    lastActionFailure = "";
+                    Log.Instance.log($"Star Citizen: action \"{actionName}\" sent.", LogSeverity.Debug);
+                    break;
+
+                case TriggerGameActionStatus.UnknownAction:
+                    ReportActionFailure($"Star Citizen: the game does not know the action \"{actionName}\"{detail}. Is \"Game Telemetry Actions\" turned on?", LogSeverity.Warn);
+                    break;
+
+                case TriggerGameActionStatus.RateLimited:
+                    // happens when a switch bounces, the game allows the same action every 200 ms
+                    Log.Instance.log($"Star Citizen: action \"{actionName}\" ignored by the game, triggered too quickly{detail}.", LogSeverity.Debug);
+                    break;
+
+                case TriggerGameActionStatus.Filtered:
+                case TriggerGameActionStatus.MapInactive:
+                    Log.Instance.log($"Star Citizen: action \"{actionName}\" not available right now ({status}){detail}.", LogSeverity.Info);
+                    break;
+
+                case TriggerGameActionStatus.HoldNotAllowed:
+                    ReportActionFailure($"Star Citizen: action \"{actionName}\" cannot be held, set the hold time to 0{detail}.", LogSeverity.Warn);
+                    break;
+
+                default:
+                    ReportActionFailure($"Star Citizen: action \"{actionName}\" failed ({status}){detail}.", LogSeverity.Warn);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// A switch can trigger the same failing action many times. The same reason is logged only once in a row.
+        /// </summary>
+        private void ReportActionFailure(string message, LogSeverity severity)
+        {
+            if (message == lastActionFailure) return;
+            lastActionFailure = message;
+            Log.Instance.log(message, severity);
         }
 
         private static string DescribeFailure(RpcException ex, out LogSeverity severity)

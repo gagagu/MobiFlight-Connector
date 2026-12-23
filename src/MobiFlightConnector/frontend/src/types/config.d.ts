@@ -219,6 +219,14 @@ export interface RetriggerInputAction extends Action {
   Type: "RetriggerInputAction"
 }
 
+export interface StarCitizenInputAction extends Action {
+  Type: "StarCitizenInputAction"
+  // action id from the game's list, e.g. "v_deploy_landing_system"
+  ActionName: string
+  // 0 for a tap, otherwise how long a holdable action is held (up to 10 000 ms)
+  HoldMs: number
+}
+
 export interface ProSimInputAction extends Action {
   Type: "ProSimInputAction"
   Path: string

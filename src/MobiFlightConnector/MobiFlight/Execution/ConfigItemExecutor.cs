@@ -393,6 +393,7 @@ namespace MobiFlight.Execution
                     moduleCache = mobiFlightCache,
                     xplaneCache = xplaneCache,
                     proSimCache = proSimCache,
+                    starCitizenCache = starCitizenCache,
                     joystickManager = joystickManager,
                 };
 

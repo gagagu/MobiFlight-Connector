@@ -78,6 +78,10 @@ namespace MobiFlight.InputConfig
                 case ProSimInputAction.TYPE:
                     action = new ProSimInputAction();
                     break;
+
+                case StarCitizenInputAction.TYPE:
+                    action = new StarCitizenInputAction();
+                    break;
             }
 
             return action;
