@@ -1,0 +1,192 @@
+Action,Group,What it does,Kind,Can be held,Telemetry value to check (e.g. for an LED),Note,Category in the game
+v_lights,Lights,Exterior lights on/off,Toggle,,vehicle.state.lights_enabled,,lights_controller
+v_lights_off,Lights,Turn exterior lights off,Off,,vehicle.state.lights_enabled,,lights_controller
+v_lights_on,Lights,Turn exterior lights on,On,,vehicle.state.lights_enabled,,lights_controller
+mobiglas,Character,Open/close mobiGlas,Key press,,,,player
+toggleEquipHelmet,Character,Put helmet on/off,Key press,,,,player
+toggle_flashlight,Character,Flashlight on/off,Key press,,,,player
+v_starmap,Character,Open the star map,Key press,,,,player
+visor_wipe,Character,Wipe the visor,Key press,,,,player
+pc_pit_inventory,Character,Open the inventory (interaction menu),Key press,,,,player_choice
+emote_agree,Emotes,Emote: agree,Once,,,,player_emotes
+emote_angry,Emotes,Emote: angry,Once,,,,player_emotes
+emote_atease,Emotes,Emote: at ease,Once,,,,player_emotes
+emote_attention,Emotes,Emote: attention,Once,,,,player_emotes
+emote_blah,Emotes,Emote: blah,Once,,,,player_emotes
+emote_bored,Emotes,Emote: bored,Once,,,,player_emotes
+emote_bow,Emotes,Emote: bow,Once,,,,player_emotes
+emote_burp,Emotes,Emote: burp,Once,,,,player_emotes
+emote_cheer,Emotes,Emote: cheer,Once,,,,player_emotes
+emote_chicken,Emotes,Emote: chicken,Once,,,,player_emotes
+emote_clap,Emotes,Emote: clap,Once,,,,player_emotes
+emote_come,Emotes,Emote: come,Once,,,,player_emotes
+emote_cry,Emotes,Emote: cry,Once,,,,player_emotes
+emote_dance,Emotes,Emote: dance,Once,,,,player_emotes
+emote_disagree,Emotes,Emote: disagree,Once,,,,player_emotes
+emote_failure,Emotes,Emote: failure,Once,,,,player_emotes
+emote_flex,Emotes,Emote: flex,Once,,,,player_emotes
+emote_flirt,Emotes,Emote: flirt,Once,,,,player_emotes
+emote_gasp,Emotes,Emote: gasp,Once,,,,player_emotes
+emote_gloat,Emotes,Emote: gloat,Once,,,,player_emotes
+emote_greet,Emotes,Emote: greet,Once,,,,player_emotes
+emote_laugh,Emotes,Emote: laugh,Once,,,,player_emotes
+emote_launch,Emotes,Emote: launch,Once,,,,player_emotes
+emote_point,Emotes,Emote: point,Once,,,,player_emotes
+emote_rude,Emotes,Emote: rude,Once,,,,player_emotes
+emote_salute,Emotes,Emote: salute,Once,,,,player_emotes
+emote_sit,Emotes,Emote: sit,Once,,,,player_emotes
+emote_sleep,Emotes,Emote: sleep,Once,,,,player_emotes
+emote_smell,Emotes,Emote: smell,Once,,,,player_emotes
+emote_taunt,Emotes,Emote: taunt,Once,,,,player_emotes
+emote_threaten,Emotes,Emote: threaten,Once,,,,player_emotes
+emote_wait,Emotes,Emote: wait,Once,,,,player_emotes
+emote_wave,Emotes,Emote: wave,Once,,,,player_emotes
+emote_whistle,Emotes,Emote: whistle,Once,,,,player_emotes
+foip_cyclechannel,Head/VR tracking,Cycle FOIP channel (face tracking),Key press,,,,player_input_optical_tracking
+foip_viewownplayer,Head/VR tracking,Show your own FOIP face,Key press,yes,,,player_input_optical_tracking
+headtrack_enabled,Head/VR tracking,Head tracking on/off,Key press,,,,player_input_optical_tracking
+headtrack_recenter_device,Head/VR tracking,Recenter head tracking,Key press,,,,player_input_optical_tracking
+hmd_recenter,Head/VR tracking,Recenter VR headset,Key press,,,,player_input_optical_tracking
+hmd_theater_mode_toggle,Head/VR tracking,VR theatre mode on/off,Key press,,,,player_input_optical_tracking
+hmd_toggle,Head/VR tracking,VR mode on/off,Key press,,,,player_input_optical_tracking
+v_close_all_doors,Seat/ship,Close all doors,Off,,vehicle.state.doors.open_state,,seat_general
+v_eject,Seat/ship,Eject,Once,,,Put it behind a switch guard,seat_general
+v_emergency_exit,Seat/ship,Emergency exit from the seat,Once,,,,seat_general
+v_enter_remote_turret_1,Seat/ship,Take over remote turret 1,Key press,,,,seat_general
+v_enter_remote_turret_2,Seat/ship,Take over remote turret 2,Key press,,,,seat_general
+v_enter_remote_turret_3,Seat/ship,Take over remote turret 3,Key press,,,,seat_general
+v_light_amplification_off,Seat/ship,Turn night vision off,Off,,vehicle.state.flight.settings.flight_light_amplification,,seat_general
+v_light_amplification_on,Seat/ship,Turn night vision on,On,,vehicle.state.flight.settings.flight_light_amplification,,seat_general
+v_light_amplification_toggle,Seat/ship,Night vision on/off,Toggle,,vehicle.state.flight.settings.flight_light_amplification,,seat_general
+v_lock_all_doors,Seat/ship,Lock all doors,On,,vehicle.state.doors.lock_state,,seat_general
+v_lock_all_ports,Seat/ship,Lock all ports,On,,,,seat_general
+v_open_all_doors,Seat/ship,Open all doors,On,,vehicle.state.doors.open_state,,seat_general
+v_operator_mode_cycle_back,Seat/ship,Previous operator mode,Cycle,,actor.state.operator_mode,,seat_general
+v_operator_mode_cycle_forward,Seat/ship,Next operator mode,Cycle,,actor.state.operator_mode,,seat_general
+v_set_flight_mode,Seat/ship,Operator mode: flight,Select,,actor.state.operator_mode,,seat_general
+v_set_guns_mode,Seat/ship,Operator mode: guns,Select,,actor.state.operator_mode,,seat_general
+v_set_mining_mode,Seat/ship,Operator mode: mining,Select,,actor.state.operator_mode,,seat_general
+v_set_quantum_mode,Seat/ship,Operator mode: quantum,Select,,actor.state.operator_mode,,seat_general
+v_set_refuel_mode,Seat/ship,Operator mode: refuelling,Select,,actor.state.operator_mode,,seat_general
+v_set_salvage_mode,Seat/ship,Operator mode: salvage,Select,,actor.state.operator_mode,,seat_general
+v_set_scan_mode,Seat/ship,Operator mode: scanning,Select,,actor.state.operator_mode,,seat_general
+v_toggle_all_doorlocks,Seat/ship,Lock/unlock all doors,Toggle,,vehicle.state.doors.lock_state,,seat_general
+v_toggle_all_doors,Seat/ship,Open/close all doors,Toggle,,vehicle.state.doors.open_state,,seat_general
+v_toggle_all_portlocks,Seat/ship,Lock/unlock all ports,Toggle,,,,seat_general
+v_unlock_all_doors,Seat/ship,Unlock all doors,Off,,vehicle.state.doors.lock_state,,seat_general
+v_unlock_all_ports,Seat/ship,Unlock all ports,Off,,,,seat_general
+v_toggle_docking_request,Docking,Send/cancel docking request,Key press,,,,spaceship_docking
+v_flightready,Ship,Flight Ready – make the ship ready (turns everything on),Key press,,vehicle.state.power.*,"Same as the ""Flight Ready"" key in the game",spaceship_general
+v_self_destruct,Ship,Start/cancel self-destruct,Key press,,,Put it behind a switch guard,spaceship_general
+v_jettison_volatile_cargo,Mining,Jettison volatile mining cargo,Key press,,,,spaceship_mining
+v_mining_use_consumable1,Mining,Use mining module 1,Key press,,,,spaceship_mining
+v_mining_use_consumable2,Mining,Use mining module 2,Key press,,,,spaceship_mining
+v_mining_use_consumable3,Mining,Use mining module 3,Key press,,,,spaceship_mining
+v_mining_use_permanent_modifier,Mining,Use permanent mining module,Key press,,,,spaceship_mining
+v_toggle_mining_laser_type,Mining,Mining laser: fracture/extraction,Key press,,,,spaceship_mining
+v_atc_loading_area_request,Flight,Request a loading area from ATC,Key press,,,,spaceship_movement
+v_atc_request,Flight,Request landing/take-off from ATC,Key press,,,,spaceship_movement
+v_deploy_landing_system,Flight,Deploy landing gear,On,,vehicle.state.flight.state.gear,Gear lever: lever down,spaceship_movement
+v_flight_advanced_hud_off,Flight,Turn advanced HUD off,Off,,vehicle.state.flight.settings.advanced_hud_enabled_scm / _nav,,spaceship_movement
+v_flight_advanced_hud_on,Flight,Turn advanced HUD on,On,,vehicle.state.flight.settings.advanced_hud_enabled_scm / _nav,,spaceship_movement
+v_flight_advanced_hud_toggle,Flight,Advanced HUD on/off,Toggle,,vehicle.state.flight.settings.advanced_hud_enabled_scm / _nav,,spaceship_movement
+v_ifcs_command_off,Flight,Turn control surface stabilisation (command behaviour) off,Off,,vehicle.state.flight.settings.ifcs_command_behaviour.active,,spaceship_movement
+v_ifcs_command_on,Flight,Turn control surface stabilisation (command behaviour) on,On,,vehicle.state.flight.settings.ifcs_command_behaviour.active,,spaceship_movement
+v_ifcs_command_toggle,Flight,Control surface stabilisation (command behaviour) on/off,Toggle,,vehicle.state.flight.settings.ifcs_command_behaviour.active,,spaceship_movement
+v_ifcs_core_off,Flight,Turn IFCS core off,Off,,vehicle.state.flight.settings.ifcs_core.active,,spaceship_movement
+v_ifcs_core_on,Flight,Turn IFCS core on,On,,vehicle.state.flight.settings.ifcs_core.active,,spaceship_movement
+v_ifcs_core_toggle,Flight,IFCS core on/off,Toggle,,vehicle.state.flight.settings.ifcs_core.active,,spaceship_movement
+v_ifcs_gravity_compensation_off,Flight,Turn gravity compensation off,Off,,vehicle.state.flight.settings.ifcs_gravity_compensation.active,,spaceship_movement
+v_ifcs_gravity_compensation_on,Flight,Turn gravity compensation on,On,,vehicle.state.flight.settings.ifcs_gravity_compensation.active,,spaceship_movement
+v_ifcs_gravity_compensation_toggle,Flight,Gravity compensation on/off,Toggle,,vehicle.state.flight.settings.ifcs_gravity_compensation.active,,spaceship_movement
+v_ifcs_gsafe_off,Flight,Turn G-Safe off,Off,,vehicle.state.flight.settings.ifcs_g_safe.active,,spaceship_movement
+v_ifcs_gsafe_on,Flight,Turn G-Safe on,On,,vehicle.state.flight.settings.ifcs_g_safe.active,,spaceship_movement
+v_ifcs_proximity_assist_off,Flight,Turn proximity assist off,Off,,vehicle.state.flight.settings.ifcs_proximity_assist.active,,spaceship_movement
+v_ifcs_proximity_assist_on,Flight,Turn proximity assist on,On,,vehicle.state.flight.settings.ifcs_proximity_assist.active,,spaceship_movement
+v_ifcs_proximity_assist_toggle,Flight,Proximity assist on/off,Toggle,,vehicle.state.flight.settings.ifcs_proximity_assist.active,,spaceship_movement
+v_ifcs_reset_gmeter_max,Flight,Reset peak G,Once,,vehicle.state.flight.instruments.g_meter.max,,spaceship_movement
+v_ifcs_speed_limiter_down,Flight,Lower the speed limit,Step,yes,,,spaceship_movement
+v_ifcs_speed_limiter_off,Flight,Turn speed limiter off,Off,,vehicle.state.flight.settings.ifcs_speed_limiter.active,,spaceship_movement
+v_ifcs_speed_limiter_on,Flight,Turn speed limiter on,On,,vehicle.state.flight.settings.ifcs_speed_limiter.active,,spaceship_movement
+v_ifcs_speed_limiter_toggle,Flight,Speed limiter on/off,Toggle,,vehicle.state.flight.settings.ifcs_speed_limiter.active,,spaceship_movement
+v_ifcs_speed_limiter_up,Flight,Raise the speed limit,Step,yes,,,spaceship_movement
+v_ifcs_stability_off,Flight,Turn stability assist off,Off,,vehicle.state.flight.settings.ifcs_stability.active,,spaceship_movement
+v_ifcs_stability_on,Flight,Turn stability assist on,On,,vehicle.state.flight.settings.ifcs_stability.active,,spaceship_movement
+v_ifcs_stability_toggle,Flight,Stability assist on/off,Toggle,,vehicle.state.flight.settings.ifcs_stability.active,,spaceship_movement
+v_ifcs_throttle_set_normal,Flight,Throttle normal (cruise control off),Off,,vehicle.state.flight.settings.ifcs_cruise_mode.active,,spaceship_movement
+v_ifcs_throttle_set_sticky,Flight,Throttle holds its value (cruise control on),On,,vehicle.state.flight.settings.ifcs_cruise_mode.active,,spaceship_movement
+v_ifcs_throttle_swap_mode,Flight,Cruise control on/off,Toggle,,vehicle.state.flight.settings.ifcs_cruise_mode.active,,spaceship_movement
+v_ifcs_toggle_esp,Flight,ESP (aim assist) on/off,Toggle,,vehicle.state.flight.settings.ifcs_esp.active,,spaceship_movement
+v_ifcs_toggle_gforce_safety,Flight,G-Safe on/off,Toggle,,vehicle.state.flight.settings.ifcs_g_safe.active,,spaceship_movement
+v_ifcs_vector_decoupling_off,Flight,Turn decoupled flight off,Off,,vehicle.state.flight.settings.ifcs_coupled.active (inverted: 1 = coupled),Switches to coupled,spaceship_movement
+v_ifcs_vector_decoupling_on,Flight,Turn decoupled flight on,On,,vehicle.state.flight.settings.ifcs_coupled.active (inverted: 1 = coupled),Switches to decoupled,spaceship_movement
+v_ifcs_vector_decoupling_toggle,Flight,Decoupled flight on/off,Toggle,,vehicle.state.flight.settings.ifcs_coupled.active (inverted: 1 = coupled),,spaceship_movement
+v_ifcs_wind_compensation_off,Flight,Turn wind compensation off,Off,,vehicle.state.flight.settings.ifcs_wind_compensation.active,,spaceship_movement
+v_ifcs_wind_compensation_on,Flight,Turn wind compensation on,On,,vehicle.state.flight.settings.ifcs_wind_compensation.active,,spaceship_movement
+v_ifcs_wind_compensation_toggle,Flight,Wind compensation on/off,Toggle,,vehicle.state.flight.settings.ifcs_wind_compensation.active,,spaceship_movement
+v_master_mode_cycle,Flight,Switch master mode (NAV/SCM),Cycle,,vehicle.state.master_mode.mode,,spaceship_movement
+v_master_mode_set_nav,Flight,Master mode NAV,Select,,vehicle.state.master_mode.mode,,spaceship_movement
+v_master_mode_set_scm,Flight,Master mode SCM,Select,,vehicle.state.master_mode.mode,,spaceship_movement
+v_retract_landing_system,Flight,Retract landing gear,Off,,vehicle.state.flight.state.gear,Gear lever: lever up,spaceship_movement
+v_toggle_landing_system,Flight,Deploy/retract landing gear,Toggle,,vehicle.state.flight.state.gear,,spaceship_movement
+v_transform_cycle,Flight,Next transformation step,Cycle,,vehicle.state.flight.state.transformation,,spaceship_movement
+v_transform_deploy,Flight,Transformation: deploy,On,,vehicle.state.flight.state.transformation,,spaceship_movement
+v_transform_retract,Flight,Transformation: retract,Off,,vehicle.state.flight.state.transformation,,spaceship_movement
+v_vtol_off,Flight,Turn VTOL thrusters off,Off,,vehicle.state.flight.state.vtol,,spaceship_movement
+v_vtol_on,Flight,Turn VTOL thrusters on,On,,vehicle.state.flight.state.vtol,,spaceship_movement
+v_vtol_toggle,Flight,VTOL thrusters on/off,Toggle,,vehicle.state.flight.state.vtol,,spaceship_movement
+v_power_set_off,Power,Turn all ship power off,Off,,vehicle.state.power.*,,spaceship_power
+v_power_set_on,Power,Turn all ship power on,On,,vehicle.state.power.*,,spaceship_power
+v_power_set_shields_off,Power,Turn shields off,Off,,vehicle.state.power.shield_generators,,spaceship_power
+v_power_set_shields_on,Power,Turn shields on,On,,vehicle.state.power.shield_generators,,spaceship_power
+v_power_set_thrusters_off,Power,Turn engines (thrusters) off,Off,,vehicle.state.power.engines,Toggle switch: On Release,spaceship_power
+v_power_set_thrusters_on,Power,Turn engines (thrusters) on,On,,vehicle.state.power.engines,Toggle switch: On Press,spaceship_power
+v_power_set_weapons_off,Power,Turn weapon power off,Off,,vehicle.state.power.weapons,,spaceship_power
+v_power_set_weapons_on,Power,Turn weapon power on,On,,vehicle.state.power.weapons,,spaceship_power
+v_power_toggle,Power,All ship power on/off,Toggle,,vehicle.state.power.*,,spaceship_power
+v_power_toggle_shields,Power,Shields on/off,Toggle,,vehicle.state.power.shield_generators,,spaceship_power
+v_power_toggle_thrusters,Power,Engines (thrusters) on/off,Toggle,,vehicle.state.power.engines,"Engines are called ""thrusters"" in the game",spaceship_power
+v_power_toggle_weapons,Power,Weapon power on/off,Toggle,,vehicle.state.power.weapons,,spaceship_power
+v_toggle_qdrive_engagement,Quantum,Arm/disarm quantum drive,Toggle,,vehicle.state.quantum_travel.state,,spaceship_quantum
+v_invoke_ping,Radar,Radar ping (hold = charge),Key press,yes,,,spaceship_radar
+tractor_beam_vehicle_decrease_distance,Salvage,Tractor beam: decrease distance,Step,,,,spaceship_salvage
+tractor_beam_vehicle_increase_distance,Salvage,Tractor beam: increase distance,Step,,,,spaceship_salvage
+v_salvage_cycle_modifiers_focused,Salvage,Salvage: cycle modifier of the focused head,Key press,,,,spaceship_salvage
+v_salvage_cycle_modifiers_left,Salvage,Salvage: cycle modifier of the left head,Key press,,,,spaceship_salvage
+v_salvage_cycle_modifiers_right,Salvage,Salvage: cycle modifier of the right head,Key press,,,,spaceship_salvage
+v_salvage_cycle_modifiers_structural,Salvage,Salvage: cycle structural modifier,Key press,,,,spaceship_salvage
+v_salvage_decrease_beam_spacing,Salvage,Salvage: decrease beam spacing,Step,,,,spaceship_salvage
+v_salvage_focus_all_heads,Salvage,Salvage: select all heads,Key press,,,,spaceship_salvage
+v_salvage_focus_disintegrate,Salvage,Salvage: select disintegrate head,Key press,,,,spaceship_salvage
+v_salvage_focus_fracture,Salvage,Salvage: select fracture head,Key press,,,,spaceship_salvage
+v_salvage_focus_left,Salvage,Salvage: select left head,Key press,,,,spaceship_salvage
+v_salvage_focus_right,Salvage,Salvage: select right head,Key press,,,,spaceship_salvage
+v_salvage_increase_beam_spacing,Salvage,Salvage: increase beam spacing,Step,,,,spaceship_salvage
+v_salvage_reset_gimbal,Salvage,Salvage: reset gimbal,Key press,,,,spaceship_salvage
+v_salvage_toggle_beam_spacing_axis,Salvage,Salvage: beam axis horizontal/vertical,Toggle,,,,spaceship_salvage
+v_salvage_toggle_gimbal_mode,Salvage,Salvage: switch gimbal mode,Toggle,,,,spaceship_salvage
+v_dec_scan_focus_level,Scanning,Scanner: decrease focus,Step,,,,spaceship_scanning
+v_inc_scan_focus_level,Scanning,Scanner: increase focus,Step,,,,spaceship_scanning
+v_scanning_trigger_scan,Scanning,Trigger scan (hold = scan),Key press,yes,,,spaceship_scanning
+v_target_hail,Communication,Hail the target,Key press,,,,spaceship_target_hailing
+v_weapon_gimbals_state_set_locked,Weapons,Lock gimbals,On,,weapons.settings.gimbals_locked,,spaceship_weapons
+v_weapon_gimbals_state_set_unlocked,Weapons,Unlock gimbals,Off,,weapons.settings.gimbals_locked,,spaceship_weapons
+v_weapon_gimbals_state_toggle,Weapons,Lock/unlock gimbals,Toggle,,weapons.settings.gimbals_locked,,spaceship_weapons
+v_weapon_pip_combination_type_set_combined_weapon_group,Weapons,One combined pip per weapon group,On,,weapons.settings.use_single_pips,,spaceship_weapons
+v_weapon_pip_combination_type_set_single,Weapons,Separate pips per weapon,Off,,weapons.settings.use_single_pips,,spaceship_weapons
+v_weapon_pip_combination_type_toggle,Weapons,Combined/separate pips,Toggle,,weapons.settings.use_single_pips,,spaceship_weapons
+v_weapon_pip_fade_off,Weapons,Turn fading pips off,Off,,weapons.settings.use_fading_pips,,spaceship_weapons
+v_weapon_pip_fade_on,Weapons,Turn fading pips on,On,,weapons.settings.use_fading_pips,,spaceship_weapons
+v_weapon_pip_fade_toggle,Weapons,Fading pips on/off,Toggle,,weapons.settings.use_fading_pips,,spaceship_weapons
+v_weapon_pip_prec_line_off,Weapons,Turn precision aiming lines off,Off,,weapons.settings.precision_lines,,spaceship_weapons
+v_weapon_pip_prec_line_on,Weapons,Turn precision aiming lines on,On,,weapons.settings.precision_lines,,spaceship_weapons
+v_weapon_pip_prec_line_toggle,Weapons,Precision aiming lines on/off,Toggle,,weapons.settings.precision_lines,,spaceship_weapons
+v_weapon_pip_set_lag,Weapons,Use lag pips,On,,weapons.settings.use_lag_pips,,spaceship_weapons
+v_weapon_pip_set_lead,Weapons,Use lead pips,Off,,weapons.settings.use_lag_pips,,spaceship_weapons
+v_weapon_pip_toggle_lead_lag,Weapons,Switch lead/lag pips,Toggle,,weapons.settings.use_lag_pips,,spaceship_weapons
+v_weapon_staggered_fire_off,Weapons,Turn staggered fire off,Off,,weapons.settings.staggered_fire,,spaceship_weapons
+v_weapon_staggered_fire_on,Weapons,Turn staggered fire on,On,,weapons.settings.staggered_fire,,spaceship_weapons
+v_weapon_staggered_fire_toggle,Weapons,Staggered fire on/off,Toggle,,weapons.settings.staggered_fire,,spaceship_weapons
+v_weapon_ui_scale_off,Weapons,Turn magnified weapon UI off,Off,,weapons.settings.magnified_ui,,spaceship_weapons
+v_weapon_ui_scale_on,Weapons,Turn magnified weapon UI on,On,,weapons.settings.magnified_ui,,spaceship_weapons
+v_weapon_ui_scale_toggle,Weapons,Magnified weapon UI on/off,Toggle,,weapons.settings.magnified_ui,,spaceship_weapons

@@ -1,5 +1,10 @@
 [![RunTests](https://github.com/MobiFlight/MobiFlight-Connector/actions/workflows/ci.yml/badge.svg)](https://github.com/MobiFlight/MobiFlight-Connector/actions/workflows/ci.yml)
 
+> **This is an unofficial fork with Star Citizen support.**
+> It connects MobiFlight to the telemetry of Star Citizen 5.0: show game values on LEDs and displays,
+> and control the game with switches. See **[docs/star-citizen](docs/star-citizen/README.md)** for the guide
+> and the lists of all values and game actions. Not supported by the MobiFlight team.
+
 # MobiFlight Connector
 
 **Winner — Best DIY Hardware, [FlightSim Awards 2026](https://flightsim-awards.com/)**
